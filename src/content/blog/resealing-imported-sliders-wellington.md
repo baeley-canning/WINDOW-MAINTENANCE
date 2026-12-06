@@ -1,5 +1,5 @@
 ---
-title: "Resealing leaking aluminium sliders in Wellington: what went wrong"
+title: "Resealing leaking aluminium sliders in Wellington"
 description: "Why aluminium sliders leaked in Wellington, the NZ context, and our in-frame reseal method to stop leaks at mitred corners and sills."
 pubDate: 2025-11-10
 ---

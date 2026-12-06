@@ -18,7 +18,7 @@ const articleSchema = {
   headline: title.substring(0, 110),
   description,
   datePublished: post.data.pubDate,
-  dateModified: post.data.pubDate,
+  dateModified: post.data.updatedDate ?? post.data.pubDate,
   mainEntityOfPage: canonical,
   author: { "@type": "Organization", name: "Window Maintenance", url: "https://windowmaintenance.co.nz" },
   publisher: { "@type": "Organization", name: "Window Maintenance", url: "https://windowmaintenance.co.nz", logo: { "@type": "ImageObject", url: "https://windowmaintenance.co.nz/favicon-32x32.png" } },

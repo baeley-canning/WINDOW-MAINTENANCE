@@ -7,26 +7,68 @@ const AREA_DETAILS = {
   "central-wellington": {
     intro: "We handle aluminium window and sliding door repairs for city apartments, villas and rental properties where access, wind exposure and older hardware all matter.",
     issues: ["sticking ranchsliders", "failed window handles and Yale locks", "draughty sash windows in exposed streets"],
+    suburbs: ["Thorndon", "Kelburn", "Te Aro", "Aro Valley", "Mount Victoria", "Mount Cook", "Oriental Bay", "Hataitai", "Newtown", "Brooklyn", "Wadestown", "Northland"],
+    homes: "Inner Wellington has everything from character villas with aluminium windows added decades ago to apartment blocks and townhouses with heavier commercial-style joinery. Hillside streets, steps and tight access are normal, so we plan jobs around carrying parts up to the house and working on upper-floor windows. A lot of city work is in rentals and apartments, where tenant access and body corporate rules need to be arranged before we arrive.",
+    weather: "The city takes both the northerlies funnelled through Cook Strait and the southerly storms off the harbour. Upper floors and houses on ridgelines get the worst of it. Sashes caught open in a gust bend their stays, seals get pushed hard, and whistling draughts around older windows are one of the most common complaints we hear in town.",
+    guides: [
+      { href: "/blog/awning-stay-repair-storm/", label: "Awning stay replacement after a storm" },
+      { href: "/blog/sash-window-rebuild-wellington/", label: "Rebuilding a damaged sash with obsolete aluminium parts" },
+    ],
   },
   porirua: {
     intro: "We repair aluminium joinery across Porirua, including coastal suburbs where salt air, wind-driven rain and tired hardware show up quickly.",
     issues: ["corroded stays and hinges", "leaking slider sills", "rollers and locks worn by coastal exposure"],
+    suburbs: ["Titahi Bay", "Plimmerton", "Paremata", "Mana", "Camborne", "Pukerua Bay", "Whitby", "Aotea", "Papakowhai", "Ascot Park", "Elsdon", "Ranui", "Cannons Creek", "Waitangirua"],
+    homes: "Porirua's housing runs from 1960s and 70s homes in the older suburbs to newer subdivisions in Aotea and Whitby and beachside homes in Titahi Bay and Plimmerton. Many older houses have early aluminium joinery with hardware that is no longer made, so identifying the system and finding matching rollers, stays and handles is a regular part of a Porirua job.",
+    weather: "Homes facing the harbour or the open coast take salt spray and strong northwesterlies. Salt is the main enemy: it seizes roller bearings, corrodes stays and hinges, and builds up in sill drainage until water backs up inside. Stainless hardware and clear weep holes make repairs last much longer here.",
+    guides: [
+      { href: "/blog/wellington-sliding-door-weather-guide/", label: "What Wellington weather does to sliding doors" },
+      { href: "/blog/rusted-corroded-hinges-wellington/", label: "Rusted and corroded window hinges" },
+    ],
   },
   "lower-hutt": {
     intro: "We cover Lower Hutt for day-to-day aluminium joinery repairs, from sliders and ranchsliders to window stays, wedges, locks and leak diagnosis.",
     issues: ["dropped sliding doors", "rattling aluminium windows", "failed handles, wedges and latches"],
+    suburbs: ["Hutt Central", "Waterloo", "Epuni", "Woburn", "Boulcott", "Avalon", "Naenae", "Taitā", "Stokes Valley", "Belmont", "Maungaraki", "Normandale", "Wainuiomata", "Eastbourne"],
+    homes: "Lower Hutt has a lot of mid-century homes, many with aluminium windows and ranchsliders fitted over the years, alongside newer townhouses and infill housing. On older properties it's common to find two or three different joinery systems on the one house, so we identify each one before ordering parts rather than assuming they match.",
+    weather: "The valley floor is more sheltered than the coast, but cold, still winter mornings bring heavy condensation on aluminium frames, which is often mistaken for a leak. The hill suburbs like Maungaraki and Belmont, and coastal Eastbourne, get far more wind, and that's where we see more bent stays and wind-driven leaks.",
+    guides: [
+      { href: "/blog/sliding-door-repair-costs-wellington/", label: "Sliding door repair costs" },
+      { href: "/blog/draft-proofing-wellington/", label: "Draft-proofing aluminium windows" },
+    ],
   },
   "upper-hutt": {
     intro: "We service Upper Hutt homes that need practical aluminium window and door repairs without being pushed toward full replacement.",
     issues: ["awning stays that no longer hold", "stiff locks and window handles", "draughts through older aluminium joinery"],
+    suburbs: ["Trentham", "Silverstream", "Heretaunga", "Pinehaven", "Wallaceville", "Elderslie", "Clouston Park", "Totara Park", "Maoribank", "Birchville", "Kingsley Heights", "Riverstone Terraces"],
+    homes: "Upper Hutt is mostly family homes from the 1960s onwards, with newer subdivisions and lifestyle blocks around the edges. Windows and doors in family homes get heavy daily use, so worn rollers, tired awning stays and stiff or broken handles are the usual reasons people call us.",
+    weather: "Upper Hutt is colder than the rest of the region, with more frosts in winter. Cold mornings mean more condensation on aluminium frames, and draughts through worn seals and badly closing sashes are much more noticeable when it's cold outside. Getting windows closing tight again is one of the cheapest ways to make a home warmer.",
+    guides: [
+      { href: "/blog/draft-proofing-wellington/", label: "Draft-proofing aluminium windows" },
+      { href: "/blog/window-stays-replacement-guide/", label: "Do your window stays need replacing?" },
+    ],
   },
   petone: {
     intro: "Petone jobs often involve wind, salt and older hardware. We repair aluminium windows and doors so they seal, latch and slide properly again.",
     issues: ["salt-affected hardware", "seized locks and cylinders", "slider leaks during bad weather"],
+    suburbs: ["Petone", "Alicetown", "Moera", "Korokoro", "Seaview"],
+    homes: "Petone has a mix of old workers' cottages and villas, many with aluminium joinery added in later renovations, plus modern townhouses and apartments near the foreshore and Jackson Street. Joinery on older cottages has often been altered over the years, so matching parts and finishes takes some care.",
+    weather: "Petone sits right on the harbour, so southerlies come straight across the water at the foreshore and salt air reaches well inland. Hardware corrodes and seizes faster than in sheltered suburbs, and wind-driven rain finds any weak seal on a south-facing slider or window.",
+    guides: [
+      { href: "/blog/wellington-sliding-door-weather-guide/", label: "What Wellington weather does to sliding doors" },
+      { href: "/blog/resealing-imported-sliders-wellington/", label: "Resealing leaking aluminium sliders" },
+    ],
   },
   kapiti: {
-    intro: "We cover Kāpiti for aluminium window repairs, ranchslider repairs, lockouts and reseals where strong coastal weather gets into tired joinery.",
+    intro: "We cover Kāpiti as far north as Paraparaumu for aluminium window repairs, ranchslider repairs, lockouts and reseals where strong coastal weather gets into tired joinery.",
     issues: ["wind-driven leaks", "rollers and tracks worn by use", "stays, hinges and restrictors needing replacement"],
+    suburbs: ["Paekākāriki", "Raumati South", "Raumati Beach", "Paraparaumu", "Paraparaumu Beach"],
+    homes: "Kāpiti has grown quickly, with a lot of 1990s and 2000s houses using aluminium joinery throughout, alongside older beach houses and new subdivisions. Many homes have large ranchsliders opening onto decks and gardens, which get used constantly, so roller and track wear is common.",
+    weather: "Kāpiti gets plenty of sun, which is hard on rubber: glazing wedges and seals on north and west facing windows harden and shrink sooner. Near the beach, wind-blown sand gets into sliding door tracks and grinds down rollers, and salt air corrodes stays, hinges and locks.",
+    guides: [
+      { href: "/blog/uv-damaged-glazing-wedges-wellington/", label: "Sun-damaged glazing wedges" },
+      { href: "/blog/sliding-door-sticking/", label: "Sliding door sticking? How to tell what is wrong" },
+    ],
   },
 };
 
@@ -57,10 +99,30 @@ const canonical = `https://windowmaintenance.co.nz/areas/${area.slug}/`;
   <main class="mx-auto max-w-4xl px-6 py-12">
     <h1 class="text-3xl font-extrabold">Aluminium window and sliding door repairs in {area.name}</h1>
     <p class="mt-3 text-slate-700">{details.intro}</p>
+    <p class="mt-3 text-slate-700">Suburbs we regularly cover include {details.suburbs.slice(0, -1).join(", ")} and {details.suburbs[details.suburbs.length - 1]}. If your street isn't listed, get in touch anyway.</p>
+
+    <section class="mt-8">
+      <h2 class="text-2xl font-bold">Homes and joinery in {area.name}</h2>
+      <p class="mt-3 text-slate-700">{details.homes}</p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-2xl font-bold">How the weather in {area.name} wears joinery</h2>
+      <p class="mt-3 text-slate-700">{details.weather}</p>
+    </section>
 
     <section class="mt-8 rounded-lg bg-[var(--brand-surface)] p-6 ring-1 ring-slate-200">
       <h2 class="text-2xl font-bold">Common jobs we book in {area.name}</h2>
-      <p class="mt-3 text-slate-700">People in {area.name} usually find us when searching for aluminium window repairs, ranchslider repairs, aluminium joinery repairs, leaking aluminium windows, window handles, door handles, window locks and lock picking. The most common issues we see are {details.issues.join(", ")}.</p>
+      <p class="mt-3 text-slate-700">The problems we're called out for most in {area.name} are {details.issues.slice(0, -1).join(", ")} and {details.issues[details.issues.length - 1]}. Most of these are fixed in one visit by replacing the worn part and re-aligning the window or door, rather than replacing the joinery.</p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-2xl font-bold">Guides for {area.name} homes</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+        {details.guides.map((g) => (
+          <li><a class="text-blue-600 underline" href={g.href}>{g.label}</a></li>
+        ))}
+      </ul>
     </section>
 
     <section class="mt-8">
