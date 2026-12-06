@@ -16,7 +16,7 @@ const path = Astro.url?.pathname || "";
       <h2 class="text-xl font-bold text-slate-900">{title}</h2>
       <p class="mt-2 max-w-2xl text-sm text-slate-600">{subtitle}</p>
     </div>
-    <a class="btn btn-outline text-sm" href="tel:+6421638205" data-cta="call">Call 021 638 205</a>
+    <span class="hidden sm:block"><a class="btn btn-outline text-sm" href="tel:+6421638205" data-cta="call">Call 021 638 205</a></span>
   </div>
   <form
     action={action}
@@ -66,7 +66,7 @@ const path = Astro.url?.pathname || "";
       <button class="btn btn-primary" type="submit" data-submit-button onclick="if(window && window.gtag_report_conversion){gtag_report_conversion();}">{buttonLabel}</button>
       <a class="btn btn-outline" href="/contact/">Open full contact form</a>
     </div>
-    <p class="text-xs text-slate-500 sm:col-span-2">Use one contact method only. If you send this form, please wait for the confirmation page rather than calling or emailing again as well.</p>
+    <p class="text-xs text-slate-500 sm:col-span-2">We'll reply as soon as we can, usually the same day. No need to call or email as well unless it's urgent.</p>
   </form>
   <div class="mt-4 grid gap-2 border-t border-slate-200 pt-4 text-xs text-slate-500 md:grid-cols-3">
     <p>Same-day replies during business hours.</p>

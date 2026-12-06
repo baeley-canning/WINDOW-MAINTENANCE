@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/WMBase.astro";
+import { BUSINESS } from "../data/business";
 import ContactCTA from "../components/ContactCTA.astro";
 import Picture from "../components/Picture.astro";
 import FAQ from "../components/FAQ.astro";
@@ -9,21 +10,7 @@ const title = "Aluminium Window & Sliding Door Repairs in Wellington Region";
 const description = "Wellington aluminium window and sliding door repairs: handles, locks, rollers, mitre reseals and lock picking. Covering Hutt Valley, Porirua and Kāpiti.";
 const canonical = "https://windowmaintenance.co.nz/";
 
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Window Maintenance",
-  url: canonical,
-  telephone: "+6421638205",
-  email: "baeley@windowmaintenance.co.nz",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Wellington",
-    addressRegion: "WGN",
-    addressCountry: "NZ",
-  },
-  areaServed: ["Central Wellington", "Porirua", "Lower Hutt", "Upper Hutt", "Petone", "Kāpiti"],
-};
+const localBusiness = BUSINESS;
 
 const website = {
   "@context": "https://schema.org",
@@ -91,7 +78,7 @@ const faqSchema = {
         <div>
           <p class="text-sm font-semibold text-blue-700">Wellington single &amp; double-glazed aluminium joinery specialists</p>
           <h1 class="mt-4 text-4xl font-bold leading-tight text-slate-900 md:text-5xl">Sliding door and aluminium window repairs done right.</h1>
-          <p class="mt-4 text-lg text-slate-700">Single- and double-glazed aluminium joinery repairs for Wellington homes and rentals. We fix ranchsliders, awning windows, window handles, door handles, window locks, Yale hardware, drafts, leaks and sticking sashes across Wellington, Lower Hutt, Upper Hutt, Porirua and Kāpiti.</p>
+          <p class="mt-4 text-lg text-slate-700">Repairs for single- and double-glazed aluminium windows and sliding doors in Wellington homes and rentals. Sticking ranchsliders, windows that won't close or lock, broken handles and stays, draughts and leaks: we fix the part that failed, so you don't have to replace the whole window or door. We cover Wellington, the Hutt Valley, Porirua and Kāpiti.</p>
           <div class="mt-6 flex flex-wrap items-center gap-4">
             <a href="tel:+6421638205" id="cta-call-home" data-cta="call" class="btn btn-primary">Call 021 638 205</a>
             <a href="/contact/" class="btn btn-secondary">Get a fast quote</a>
@@ -137,7 +124,7 @@ const faqSchema = {
     <div class="mx-auto max-w-6xl px-6 py-16">
       <p class="text-sm font-semibold text-blue-700">Common problems</p>
       <h2 class="mt-2 text-3xl font-bold text-slate-900">Straight to the right repair page</h2>
-      <p class="mt-3 max-w-3xl text-slate-700">Most of our calls are about the same things: aluminium window repairs, ranchslider repairs, leaking aluminium windows, window handles, Yale window locks and aluminium joinery repairs. Pick the page that matches your problem.</p>
+      <p class="mt-3 max-w-3xl text-slate-700">Most jobs fall into one of these. Pick the one that sounds like your problem to see what usually causes it and how we fix it.</p>
       <div class="mt-8 grid gap-5 md:grid-cols-2">
         {popularSearches.map((item) => (
           <a href={item.href} class="card-link rounded-lg bg-[var(--brand-surface)] p-6 ring-1 ring-slate-200">

@@ -26,5 +26,9 @@
   "sliding-door-roller": {
     "w": 372,
     "h": 450
+  },
+  "project-balustrade-800": {
+    "w": 800,
+    "h": 1422
   }
 }

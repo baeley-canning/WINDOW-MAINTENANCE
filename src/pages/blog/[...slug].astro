@@ -22,10 +22,10 @@ const articleSchema = {
   mainEntityOfPage: canonical,
   author: { "@type": "Organization", name: "Window Maintenance", url: "https://windowmaintenance.co.nz" },
   publisher: { "@type": "Organization", name: "Window Maintenance", url: "https://windowmaintenance.co.nz", logo: { "@type": "ImageObject", url: "https://windowmaintenance.co.nz/favicon-32x32.png" } },
-  image: "/img/og-cover.jpg"
+  image: "https://windowmaintenance.co.nz/img/og-cover.jpg"
 };
 ---
-<Layout title={title} description={description} canonical={canonical} schema={[articleSchema]} noindex={post.data.noindex === true}>
+<Layout title={title} description={description} canonical={canonical} schema={[articleSchema]} ogType="article" noindex={post.data.noindex === true}>
   <main class="mx-auto max-w-5xl px-6 py-12">
     <nav class="text-sm text-slate-600">
       <a href="/blog/" class="hover:text-blue-600">&larr; Back to blog</a>

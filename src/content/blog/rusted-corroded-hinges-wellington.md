@@ -19,7 +19,7 @@ Caught early, this is a straightforward, inexpensive repair. Left alone, one rus
 <figure>
   <picture>
     <source type="image/webp" srcset="/img/corroded-aluminium-hinge-measure.webp" />
-    <img src="/img/corroded-aluminium-hinge-measure.jpg" alt="Corroded black hinge on an aluminium door in Wellington being measured with a tape before replacement" width="1200" height="1600" loading="lazy" decoding="async" />
+    <picture><source type="image/webp" srcset="/img/corroded-aluminium-hinge-measure-800.webp" /><img src="/img/corroded-aluminium-hinge-measure-800.jpg" alt="Corroded black hinge on an aluminium door in Wellington being measured with a tape before replacement" width="800" height="1067" decoding="async" /></picture>
   </picture>
   <figcaption>Corrosion blooming through the powder coat on an aluminium door hinge, measured up on site before we order the replacement.</figcaption>
 </figure>

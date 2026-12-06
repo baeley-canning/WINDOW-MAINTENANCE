@@ -1,6 +1,6 @@
 ---
 title: Awning stay replacement after Wellington storm repair
-description: "Storm-bent awning stays replaced, sash re-aligned and seals tested so the window holds position and stops drafts or leaks."
+description: "Storm-bent awning stays replaced, sash re-aligned and seals tested so the window holds position and stops draughts or leaks."
 pubDate: 2025-11-06
 updatedDate: 2026-12-06
 ---
@@ -9,7 +9,7 @@ Last week’s storm bent the awning stays on a customer’s sash window. We repl
 
 They told us we were the only ones who replied, and left a glowing review after the job. If your window won’t open or close properly, or whistles in the wind, we can help.
 
-![New awning stay with old damaged stay visible](/img/window-stay-replacement.jpg)
+<figure><picture><source type="image/webp" srcset="/img/window-stay-replacement-800.webp" /><img src="/img/window-stay-replacement-800.jpg" alt="New awning stay with old damaged stay visible" width="800" height="1067" decoding="async" /></picture></figure>
 
 ## What an awning stay actually does
 

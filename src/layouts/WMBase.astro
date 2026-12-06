@@ -1,11 +1,13 @@
 ---
 import "../styles/global.css";
 import StickyBar from "../components/StickyBar.astro";
+import { BUSINESS, SITE_URL } from "../data/business";
 const {
   title,
   description,
   canonical,
   ogImage = "/img/og-cover.jpg",
+  ogType = "website",
   schema,
   noindex = false,
   showHeader = true,
@@ -14,21 +16,12 @@ const {
 } = Astro.props;
 const siteName = "Window Maintenance";
 const schemas = Array.isArray(schema) ? schema : (schema ? [schema] : []);
-const baseSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: siteName,
-  url: "https://windowmaintenance.co.nz",
-  telephone: "+6421638205",
-  email: "baeley@windowmaintenance.co.nz",
-  sameAs: ["https://www.facebook.com/WindowMaintenanceNZ/"],
-  image: "/img/og-cover.jpg",
-  address: { "@type": "PostalAddress", addressLocality: "Wellington", addressRegion: "WGN", addressCountry: "NZ" },
-};
+const baseSchema = BUSINESS;
+const ogImageUrl = new URL(ogImage, SITE_URL).href;
 const providedTypes = new Set(schemas.map((s:any) => s && s["@type"]).filter(Boolean));
 const allSchemas = providedTypes.has("LocalBusiness") ? schemas : [...schemas, baseSchema];
 ---
-<html lang="en">
+<html lang="en-NZ">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,13 +42,13 @@ const allSchemas = providedTypes.has("LocalBusiness") ? schemas : [...schemas, b
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
     {allSchemas.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)}></script>
     ))}

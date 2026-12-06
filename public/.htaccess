@@ -1,6 +1,7 @@
 # Minimal htaccess for cPanel (no headers to avoid syntax issues)
 Options -Indexes
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} off [OR]
@@ -8,6 +9,8 @@ DirectoryIndex index.html
   RewriteRule ^(.*)$ https://windowmaintenance.co.nz/$1 [R=301,L]
   RewriteCond %{THE_REQUEST} \s/+(.*)/index\.html [NC]
   RewriteRule ^ %1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
   RewriteRule ^services/ranchslider-repairs\.html$ /services/sliding-door-repairs/ [R=301,L]
   RewriteRule ^services/hardware-repairs\.html$ /services/hardware-wedge-replacement/ [R=301,L]
   RewriteRule ^services/security-screens\.html$ /services/ [R=301,L]

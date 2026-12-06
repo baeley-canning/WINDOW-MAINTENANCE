@@ -4,7 +4,7 @@ description: "A badly damaged single glazed aluminium sash was rebuilt with obso
 pubDate: 2026-02-13
 updatedDate: 2026-12-06
 ---
-![Single glazed aluminium sash before repair, outside view](/img/sash-work-before-outside.jpg)
+<figure><picture><source type="image/webp" srcset="/img/sash-work-before-outside-800.webp" /><img src="/img/sash-work-before-outside-800.jpg" alt="Single glazed aluminium sash before repair, outside view" width="800" height="1067" decoding="async" /></picture></figure>
 
 This week we rebuilt a **badly damaged single glazed aluminium sash window** that had been thrown out by a tenant. The frame was damaged beyond a quick patch, so we sourced **obsolete aluminium parts**, colour matched them, installed **fresh hardware**, and **reglazed** the sash to get it back to a safe, clean finish.
 
@@ -17,7 +17,7 @@ This week we rebuilt a **badly damaged single glazed aluminium sash window** tha
 ## Why this matters
 Older aluminium joinery can still be repaired when the correct parts and processes are used. This kind of rebuild is ideal when the window is **single glazed**, the profile is **obsolete**, or the hardware is worn out. It is also a good time to replace **Yale style window handles and locks** if the original hardware is loose, corroded or mismatched.
 
-![Single glazed aluminium sash before repair, inside closeup](/img/sash-work-before-closeup.jpg)
+<figure><picture><img src="/img/sash-work-before-closeup-800.jpg" alt="Single glazed aluminium sash before repair, inside closeup" width="800" height="1067" loading="lazy" decoding="async" /></picture></figure>
 
 ## Rebuild or replace the window?
 
@@ -39,7 +39,7 @@ We look at a few things before recommending a rebuild:
 - **The glass.** A single glazed sash can be reglazed with new glass in the same visit. If you want a different glass type, such as obscure glass for a bathroom, that can be done at the same time.
 - **The hardware.** Stays, handles and locks on older windows are often worn out. Replacing them while the sash is apart means it works like new, not just looks like it.
 
-![Single glazed aluminium sash before repair, inside view](/img/sash-work-before-inside.jpg)
+<figure><picture><source type="image/webp" srcset="/img/sash-work-before-inside-800.webp" /><img src="/img/sash-work-before-inside-800.jpg" alt="Single glazed aluminium sash before repair, inside view" width="800" height="1067" loading="lazy" decoding="async" /></picture></figure>
 
 ## Rental properties
 
@@ -49,9 +49,9 @@ This job came from a rental, and we see a lot of these. A window that’s damage
 
 The rebuilt sash now opens, closes and locks properly, the colour sits in with the rest of the joinery, and the new glass and hardware should give it many more years.
 
-![Sash window after repair, outside view](/img/sash-work-after-outside.jpg)
+<figure><picture><source type="image/webp" srcset="/img/sash-work-after-outside-800.webp" /><img src="/img/sash-work-after-outside-800.jpg" alt="Sash window after repair, outside view" width="800" height="1067" loading="lazy" decoding="async" /></picture></figure>
 
-![Sash window after repair, inside view](/img/sash-work-after-inside.jpg)
+<figure><picture><source type="image/webp" srcset="/img/sash-work-after-inside-800.webp" /><img src="/img/sash-work-after-inside-800.jpg" alt="Sash window after repair, inside view" width="800" height="1067" loading="lazy" decoding="async" /></picture></figure>
 
 ## Have a damaged sash?
 

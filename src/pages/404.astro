@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/WMBase.astro";
+
+const title = "Page not found | Window Maintenance";
+const description = "That page has moved or no longer exists. Find aluminium window and sliding door repairs across Wellington from here.";
+const canonical = "https://windowmaintenance.co.nz/404.html";
+const links = [
+  { href: "/services/sliding-door-repairs/", label: "Sliding and ranchslider door repairs" },
+  { href: "/services/window-repairs/", label: "Aluminium window repairs" },
+  { href: "/leaks/", label: "Draughts and leaks" },
+  { href: "/stays/", label: "Window stays and hinges" },
+  { href: "/services/hardware-wedge-replacement/", label: "Handles, locks and wedges" },
+  { href: "/services/glass-replacement/", label: "Broken glass replacement" },
+  { href: "/services/lock-picking/", label: "Lockouts and lock repairs" },
+  { href: "/blog/", label: "Repair guides" },
+];
+---
+<Layout title={title} description={description} canonical={canonical} noindex={true}>
+  <section class="mx-auto max-w-3xl px-6 py-16">
+    <p class="text-sm font-semibold text-[var(--brand-primary,#1d5876)]">404</p>
+    <h1 class="mt-2 text-3xl font-extrabold md:text-4xl">Sorry, that page isn't here</h1>
+    <p class="mt-4 text-lg text-slate-700">It may have moved, or the link might be out of date. Pick the repair you need below, or call us and we'll point you in the right direction.</p>
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+      {links.map((l) => (
+        <li class="rounded-xl bg-[var(--brand-surface)] p-4 ring-1 ring-slate-200"><a class="font-semibold hover:text-blue-600" href={l.href}>{l.label}</a></li>
+      ))}
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="tel:+6421638205" data-cta="call">Call 021 638 205</a>
+      <a class="btn btn-secondary" href="/">Back to home</a>
+    </div>
+  </section>
+</Layout>

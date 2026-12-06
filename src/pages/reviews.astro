@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/WMBase.astro"; import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL } from "../data/business";
 const title = "Reviews | Wellington aluminium window & door repairs"; const description = "Recent customer reviews for single and double-glazed aluminium window and sliding door repairs across Wellington, Porirua and the Hutt Valley.";
 const canonical = "https://windowmaintenance.co.nz/reviews/";
 ---
@@ -55,7 +56,8 @@ const canonical = "https://windowmaintenance.co.nz/reviews/";
 
     <div class="mt-10 rounded-lg bg-[var(--brand-surface)] p-6 ring-1 ring-slate-200">
       <h2 class="text-xl font-bold">More reviews, and leaving your own</h2>
-      <p class="mt-2 text-slate-700">You can also read and leave reviews on our <a class="text-blue-600 underline" href="https://www.facebook.com/WindowMaintenanceNZ/" rel="noopener" target="_blank">Facebook page</a>. If we have done work for you recently, a short review genuinely helps other Wellington homeowners find us.</p>
+      <p class="mt-2 text-slate-700">You can read more reviews on <a class="text-blue-600 underline" href={GOOGLE_MAPS_URL} rel="noopener" target="_blank">Google</a> and our <a class="text-blue-600 underline" href="https://www.facebook.com/WindowMaintenanceNZ/" rel="noopener" target="_blank">Facebook page</a>. If we have done work for you recently, a short Google review genuinely helps other Wellington homeowners find us.</p>
+      <p class="mt-3"><a class="btn btn-outline" href={GOOGLE_REVIEW_URL} rel="noopener" target="_blank">Leave us a Google review</a></p>
       <div class="mt-5 flex flex-wrap gap-3">
         <a class="btn btn-primary" href="tel:+6421638205" data-cta="call">Call 021 638 205</a>
         <a class="btn btn-secondary" href="/contact/">Get a fast quote</a>
