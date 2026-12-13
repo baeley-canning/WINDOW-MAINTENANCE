@@ -1,5 +1,5 @@
 Options -Indexes
 
-<FilesMatch "^(config|bootstrap)\.php$">
+<FilesMatch "^(config|bootstrap|config\.local|config\.local\.example)\.php$">
   Require all denied
 </FilesMatch>

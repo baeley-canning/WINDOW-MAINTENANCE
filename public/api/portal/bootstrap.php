@@ -85,10 +85,11 @@ function portal_db(): mysqli
     ];
 
     foreach ($required as $key => $value) {
-        if ($value === '' || str_starts_with($value, 'CHANGE_ME_')) {
+        if (wm_portal_setting_missing((string)$value)) {
+            error_log('Window Maintenance portal database is not configured. Missing: ' . $key);
             json_response([
                 'ok' => false,
-                'error' => 'Portal database is not configured. Update public/api/portal/config.php',
+                'error' => 'Portal database credentials are not configured. Set WM_PORTAL_* environment variables or create config.local.php from config.local.example.php.',
                 'missing' => $key,
             ], 500);
         }
@@ -496,3 +497,28 @@ function portal_geocode_search_nz(mysqli $db, string $query, int $limit = 6, boo
 
     return $results;
 }
+
+function portal_require_configuration(): void
+{
+    if (!function_exists('wm_portal_missing_settings')) {
+        error_log('Window Maintenance portal configuration loader is missing.');
+        json_response([
+            'ok' => false,
+            'error' => 'Portal configuration loader is missing.',
+        ], 500);
+    }
+
+    $missing = wm_portal_missing_settings();
+    if ($missing === []) {
+        return;
+    }
+
+    error_log('Window Maintenance portal credentials are not configured. Missing: ' . implode(', ', $missing));
+    json_response([
+        'ok' => false,
+        'error' => 'Portal credentials are not configured. Set WM_PORTAL_* environment variables or create config.local.php from config.local.example.php. Rotate the database and portal passwords if they were previously stored in the repository.',
+        'missing' => $missing,
+    ], 500);
+}
+
+portal_require_configuration();
