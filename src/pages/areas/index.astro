@@ -1,38 +1,84 @@
 ---
-import Layout from "../../layouts/WMBase.astro"; import Breadcrumbs from "../../components/Breadcrumbs.astro";
-const title = "Service Areas | Wellington window & sliding door repairs"; const description = "Single and double-glazed aluminium window and sliding door repairs across Central Wellington, Porirua, Lower Hutt, Upper Hutt, Petone and Kāpiti.";
+import Layout from "../../layouts/WMBase.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => post.data.listed !== false)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const title = "Service Areas | Wellington window & sliding door repairs";
+const description = "Window Maintenance covers Central Wellington, Lower Hutt, Upper Hutt, Porirua, Petone and the Kāpiti Coast for aluminium window and sliding door repairs.";
 const canonical = "https://windowmaintenance.co.nz/areas/";
+
+const areas = [
+  { href: "/areas/central-wellington/", title: "Central Wellington", copy: "City apartments, rental repairs and hillside joinery from Thorndon to Newtown." },
+  { href: "/areas/porirua/", title: "Porirua", copy: "Coastal salt-air hardware, ranchsliders and sill leaks from Titahi Bay to Whitby." },
+  { href: "/areas/lower-hutt/", title: "Lower Hutt", copy: "Rollers, window handles and leak repairs across the valley, Wainuiomata and Eastbourne." },
+  { href: "/areas/upper-hutt/", title: "Upper Hutt", copy: "Window stays, locks and draught fixes for family homes in Trentham, Silverstream and beyond." },
+  { href: "/areas/petone/", title: "Petone", copy: "Harbour wind, salt-seized locks and rattling aluminium windows along the foreshore." },
+  { href: "/areas/kapiti/", title: "Kāpiti Coast", copy: "Ranchsliders, window repairs, lockouts and reseals from Paekākāriki to Paraparaumu." },
+];
+
+const services = [
+  { href: "/services/sliding-door-repairs/", title: "Sliding and ranchslider repairs" },
+  { href: "/services/window-repairs/", title: "Aluminium window repairs" },
+  { href: "/services/joinery-repairs/", title: "Aluminium joinery repairs" },
+  { href: "/services/mitre-reseal/", title: "Mitre and sill reseal" },
+  { href: "/services/hardware-wedge-replacement/", title: "Handles, locks and wedges" },
+  { href: "/services/glass-replacement/", title: "Glass replacement" },
+  { href: "/services/lock-picking/", title: "Lock picking and lockout entry" },
+  { href: "/stays/", title: "Awning stays and hinges" },
+  { href: "/leaks/", title: "Draughts and leaks" },
+  { href: "/security/", title: "Security stays" },
+];
+
+const formatDate = (value: Date) =>
+  new Date(value).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" });
 ---
 <Layout title={title} description={description} canonical={canonical}>
   <Breadcrumbs />
   <section class="mx-auto max-w-6xl px-6 py-12">
-    <h1 class="text-3xl font-extrabold">Service Areas</h1>
-    <p class="mt-3 text-slate-700">We’re Wellington-based and on the road daily across Porirua, Lower Hutt, Upper Hutt, Petone and Kāpiti. Same-week bookings whenever possible.</p>
+    <h1 class="text-3xl font-extrabold">Window repairs across the Wellington region</h1>
+    <p class="mt-4 max-w-3xl text-slate-700">Window Maintenance is based in Wellington and books aluminium window and sliding door repairs across the region every week. Coverage includes central Wellington, Lower Hutt, Upper Hutt, Porirua, Petone and the Kāpiti Coast as far north as Paraparaumu. Hours are 09:00–17:00, seven days.</p>
+    <p class="mt-3 max-w-3xl text-slate-700">The houses change — hillside apartments, valley family homes, harbour cottages and coastal subdivisions — but the joinery problems are familiar: ranchsliders that drag, windows that will not latch, salt-seized hardware, and leaks when the weather comes in. Choose your area for the suburbs we cover and the faults we see there most often. If you are just outside these pages, call <a class="text-blue-700 underline" href="tel:+6421638205" data-cta="call">021 638 205</a> or <a class="text-blue-700 underline" href="https://wa.me/6421638205" target="_blank" rel="noopener noreferrer">WhatsApp</a> anyway.</p>
+
     <div class="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
-      <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200" href="/areas/central-wellington/">
-        <div class="font-semibold text-slate-900">Central Wellington</div>
-        <p class="mt-1 text-sm text-slate-600">City apartments, rental repairs and hillside joinery.</p>
-      </a>
-      <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200" href="/areas/porirua/">
-        <div class="font-semibold text-slate-900">Porirua</div>
-        <p class="mt-1 text-sm text-slate-600">Coastal salt-air hardware, ranchsliders and sill leaks.</p>
-      </a>
-      <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200" href="/areas/lower-hutt/">
-        <div class="font-semibold text-slate-900">Lower Hutt</div>
-        <p class="mt-1 text-sm text-slate-600">Rollers, window handles and leak repairs across the Hutt.</p>
-      </a>
-      <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200" href="/areas/upper-hutt/">
-        <div class="font-semibold text-slate-900">Upper Hutt</div>
-        <p class="mt-1 text-sm text-slate-600">Window stays, locks and draught fixes for family homes.</p>
-      </a>
-      <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200" href="/areas/petone/">
-        <div class="font-semibold text-slate-900">Petone</div>
-        <p class="mt-1 text-sm text-slate-600">Salt-air hardware, seized locks and rattling windows.</p>
-      </a>
-      <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200" href="/areas/kapiti/">
-        <div class="font-semibold text-slate-900">Kāpiti</div>
-        <p class="mt-1 text-sm text-slate-600">Ranchsliders, window repairs, lockouts and reseals.</p>
-      </a>
+      {areas.map((area) => (
+        <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200" href={area.href}>
+          <div class="font-semibold text-slate-900">{area.title}</div>
+          <p class="mt-1 text-sm text-slate-600">{area.copy}</p>
+        </a>
+      ))}
     </div>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">Repairs we book in every area</h2>
+      <p class="mt-3 max-w-3xl text-slate-700">Each service has its own page, including lock picking. The work is the same wherever you are in the region.</p>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {services.map((service) => (
+          <li class="rounded-xl bg-[var(--brand-surface)] p-4 ring-1 ring-slate-200">
+            <a class="font-medium text-slate-900 hover:text-blue-700" href={service.href}>{service.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">Recent guides</h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.slug}/`} class="card-link block rounded-lg bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200">
+              <h3 class="font-semibold text-slate-900">{post.data.title}</h3>
+              <p class="mt-1 text-xs text-slate-500">{formatDate(post.data.pubDate)}</p>
+              {post.data.description && <p class="mt-2 text-sm text-slate-700">{post.data.description}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="mt-4 inline-flex text-sm font-semibold text-blue-700" href="/blog/">All guides &rarr;</a>
+    </section>
   </section>
 </Layout>

@@ -18,8 +18,16 @@ const siteName = "Window Maintenance";
 const schemas = Array.isArray(schema) ? schema : (schema ? [schema] : []);
 const baseSchema = BUSINESS;
 const ogImageUrl = new URL(ogImage, SITE_URL).href;
-const providedTypes = new Set(schemas.map((s:any) => s && s["@type"]).filter(Boolean));
-const allSchemas = providedTypes.has("LocalBusiness") ? schemas : [...schemas, baseSchema];
+const schemaTypesOf = (schema: any): string[] => {
+  const value = schema && schema["@type"];
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.filter((item) => typeof item === "string");
+  return [];
+};
+const providedTypes = new Set(schemas.flatMap((schema: any) => schemaTypesOf(schema)));
+const allSchemas = providedTypes.has("LocalBusiness") || providedTypes.has("HomeAndConstructionBusiness")
+  ? schemas
+  : [...schemas, baseSchema];
 ---
 <html lang="en-NZ">
   <head>
@@ -179,6 +187,7 @@ const allSchemas = providedTypes.has("LocalBusiness") ? schemas : [...schemas, b
               <div class="mb-3 font-semibold text-white">Contact</div>
               <ul class="space-y-2 text-slate-400">
                 <li><a class="transition hover:text-white" href="tel:+6421638205">021 638 205</a></li>
+                <li><a class="transition hover:text-white" href="https://wa.me/6421638205" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                 <li><a class="transition hover:text-white" href="mailto:baeley@windowmaintenance.co.nz">baeley@windowmaintenance.co.nz</a></li>
                 <li><a class="transition hover:text-white" href="https://www.facebook.com/WindowMaintenanceNZ/">Facebook</a></li>
                 <li>Wellington region</li>
@@ -226,33 +235,53 @@ const allSchemas = providedTypes.has("LocalBusiness") ? schemas : [...schemas, b
       })();
     </script>
     <script>
-  // Track call clicks + fire Google Ads conversion (AW-16889477810)
-  (function(){
-    try {
-      document.addEventListener('click', function(e){
-        var a = e.target && (e.target.closest && e.target.closest('a[data-cta="call"]'));
-        if (!a) return;
-        // Push to dataLayer for GA4
-        if (window && window.dataLayer) {
-          window.dataLayer.push({ event: 'call_click', href: a.getAttribute('href'), id: a.id || null, path: location.pathname });
-        }
-        // Fire Google Ads phone call conversion
-        if (window.gtag) {
-          window.gtag('event', 'conversion', {
-            'send_to': 'AW-16889477810/msZ6CJqJhcgcELl1w_U-',
-            'value': 10.0,
-            'currency': 'NZD'
-          });
-        }
-      }, true);
-    } catch(_) {}
-  })();
+      // GA4 events go through gtag(). A raw dataLayer.push is not enough without GTM.
+      (function () {
+        try {
+          if (window.__wmContactClicksBound) return;
+          window.__wmContactClicksBound = true;
+
+          var eventForHref = function (href) {
+            if (!href) return "";
+            if (href.indexOf("tel:") === 0) return "call_click";
+            if (href.indexOf("mailto:") === 0) return "email_click";
+            if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return "whatsapp_click";
+            return "";
+          };
+
+          document.addEventListener("click", function (e) {
+            var a = e.target && e.target.closest && e.target.closest("a[href]");
+            if (!a || !window.gtag) return;
+            var href = a.href || a.getAttribute("href") || "";
+            var eventName = eventForHref(href);
+            if (!eventName) return;
+
+            window.gtag("event", eventName, {
+              link_url: href,
+              link_id: a.id || undefined,
+              page_path: location.pathname,
+              transport_type: "beacon"
+            });
+
+            if (eventName === "call_click") {
+              window.gtag("event", "conversion", {
+                send_to: "AW-16889477810/msZ6CJqJhcgcELl1w_U-",
+                value: 10.0,
+                currency: "NZD",
+                transport_type: "beacon"
+              });
+            }
+          }, true);
+        } catch (_) {}
+      })();
     </script>
     <script>
       (function () {
         try {
           var storageKey = "wmLeadRecentSubmission";
           var recentWindowMs = 1000 * 60 * 60 * 12;
+          var thanksPath = "/thanks/";
+
           var readRecentSubmission = function () {
             try {
               var raw = window.localStorage.getItem(storageKey);
@@ -267,47 +296,165 @@ const allSchemas = providedTypes.has("LocalBusiness") ? schemas : [...schemas, b
             return !!(recent && recent.ts && (Date.now() - recent.ts) < recentWindowMs);
           };
 
-          document.querySelectorAll("form[data-lead-form]").forEach(function (form) {
-            if (form.dataset.leadFormReady === "1") return;
-            form.dataset.leadFormReady = "1";
+          var rememberSubmission = function (form) {
+            try {
+              window.localStorage.setItem(storageKey, JSON.stringify({
+                ts: Date.now(),
+                path: location.pathname,
+                source: form.getAttribute("data-form-source") || ""
+              }));
+            } catch (_) {}
+          };
 
+          var resetFormUi = function (form) {
             var submitButton = form.querySelector("[data-submit-button]");
             var pendingNotice = form.querySelector("[data-form-pending]");
             var recentNotice = form.querySelector("[data-form-recent]");
+            var errorNotice = form.querySelector("[data-form-error]");
             var actionRow = form.querySelector("[data-form-actions]");
 
-            if (hasRecentSubmission() && recentNotice) {
-              recentNotice.classList.remove("hidden");
+            form.dataset.submitting = "";
+
+            if (pendingNotice) pendingNotice.classList.add("hidden");
+            if (actionRow) actionRow.classList.remove("pointer-events-none", "opacity-60");
+            if (errorNotice) {
+              errorNotice.classList.add("hidden");
+              errorNotice.textContent = "";
             }
+            if (submitButton) {
+              if (!submitButton.dataset.originalLabel) {
+                submitButton.dataset.originalLabel = (submitButton.textContent || "").trim();
+              }
+              submitButton.disabled = false;
+              submitButton.removeAttribute("aria-disabled");
+              submitButton.textContent = submitButton.dataset.originalLabel;
+            }
+            if (recentNotice) {
+              recentNotice.classList.toggle("hidden", !hasRecentSubmission());
+            }
+          };
+
+          var showError = function (form, message) {
+            var errorNotice = form.querySelector("[data-form-error]");
+            if (!errorNotice) return;
+            errorNotice.textContent = message;
+            errorNotice.classList.remove("hidden");
+          };
+
+          var goToThanks = function () {
+            if (window.__wmThanksRedirected) return;
+            window.__wmThanksRedirected = true;
+            window.location.assign(thanksPath);
+          };
+
+          var trackLead = function (form) {
+            var source = form.getAttribute("data-form-source") || "quote_form";
+            if (!window.gtag) {
+              goToThanks();
+              return;
+            }
+            window.gtag("event", "generate_lead", {
+              currency: "NZD",
+              value: 1,
+              form_source: source,
+              page_path: location.pathname,
+              event_callback: goToThanks,
+              event_timeout: 1200
+            });
+            try {
+              if (typeof window.gtag_report_form_conversion === "function") {
+                window.gtag_report_form_conversion(form);
+              }
+            } catch (_) {}
+            window.setTimeout(goToThanks, 1400);
+          };
+
+          var errorMessageFrom = function (data) {
+            if (data && Array.isArray(data.errors) && data.errors.length) {
+              return data.errors.map(function (item) {
+                return item && item.message ? item.message : "";
+              }).filter(Boolean).join(" ");
+            }
+            if (data && (data.error || data.message)) return data.error || data.message;
+            return "";
+          };
+
+          document.querySelectorAll("form[data-lead-form]").forEach(function (form) {
+            if (form.dataset.leadFormReady === "1") return;
+            form.dataset.leadFormReady = "1";
+            resetFormUi(form);
 
             form.addEventListener("submit", function (event) {
-              if (form.dataset.submitting === "1") {
-                event.preventDefault();
-                return false;
-              }
+              if (!window.fetch) return;
+
+              event.preventDefault();
+
+              if (form.dataset.submitting === "1") return;
 
               form.dataset.submitting = "1";
 
-              if (recentNotice) {
-                recentNotice.classList.add("hidden");
-              }
+              var submitButton = form.querySelector("[data-submit-button]");
+              var pendingNotice = form.querySelector("[data-form-pending]");
+              var recentNotice = form.querySelector("[data-form-recent]");
+              var errorNotice = form.querySelector("[data-form-error]");
+              var actionRow = form.querySelector("[data-form-actions]");
 
+              if (recentNotice) recentNotice.classList.add("hidden");
+              if (errorNotice) {
+                errorNotice.classList.add("hidden");
+                errorNotice.textContent = "";
+              }
               if (pendingNotice) {
                 pendingNotice.classList.remove("hidden");
                 pendingNotice.scrollIntoView({ behavior: "smooth", block: "center" });
               }
-
               if (submitButton) {
+                if (!submitButton.dataset.originalLabel) {
+                  submitButton.dataset.originalLabel = (submitButton.textContent || "").trim();
+                }
                 submitButton.disabled = true;
                 submitButton.setAttribute("aria-disabled", "true");
                 submitButton.textContent = "Sending...";
               }
+              if (actionRow) actionRow.classList.add("pointer-events-none", "opacity-60");
 
-              if (actionRow) {
-                actionRow.classList.add("pointer-events-none", "opacity-60");
-              }
+              window.fetch(form.action, {
+                method: (form.method || "POST").toUpperCase(),
+                body: new FormData(form),
+                headers: { Accept: "application/json" },
+                mode: "cors"
+              }).then(function (response) {
+                if (response.ok) {
+                  return response.json().catch(function () { return { ok: true }; });
+                }
+                return response.json().catch(function () { return {}; }).then(function (data) {
+                  var failure = new Error(errorMessageFrom(data) || "Form could not be sent");
+                  failure.formRejected = true;
+                  throw failure;
+                });
+              }).then(function () {
+                rememberSubmission(form);
+                trackLead(form);
+              }).catch(function (err) {
+                if (err && !err.formRejected && !form.dataset.nativeFallback) {
+                  form.dataset.nativeFallback = "1";
+                  form.dataset.submitting = "";
+                  HTMLFormElement.prototype.submit.call(form);
+                  return;
+                }
+                resetFormUi(form);
+                showError(form, (err && err.message) || "We could not send that just now. Please try again, or call or WhatsApp us.");
+              });
             });
           });
+
+          if (!window.__wmLeadPageshowBound) {
+            window.__wmLeadPageshowBound = true;
+            window.addEventListener("pageshow", function () {
+              window.__wmThanksRedirected = false;
+              document.querySelectorAll("form[data-lead-form]").forEach(resetFormUi);
+            });
+          }
         } catch (_) {}
       })();
     </script>

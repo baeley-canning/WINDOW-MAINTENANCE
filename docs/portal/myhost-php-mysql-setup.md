@@ -38,18 +38,18 @@ Put this in it:
 ```php
 <?php
 define('WM_PORTAL_DB_HOST', 'localhost');
-define('WM_PORTAL_DB_NAME', 'windowma_portal');
-define('WM_PORTAL_DB_USER', 'windowma_portalusr');
-define('WM_PORTAL_DB_PASS', 'YOUR_DB_PASSWORD');
-define('WM_PORTAL_APP_USER', 'wmadmin');
-define('WM_PORTAL_APP_PASS', 'YOUR_PORTAL_PASSWORD');
+define('WM_PORTAL_DB_NAME', 'CHANGE_ME_DB_NAME');
+define('WM_PORTAL_DB_USER', 'CHANGE_ME_DB_USER');
+define('WM_PORTAL_DB_PASS', 'CHANGE_ME_DB_PASSWORD');
+define('WM_PORTAL_APP_USER', 'CHANGE_ME_PORTAL_USERNAME');
+define('WM_PORTAL_APP_PASS', 'CHANGE_ME_PORTAL_PASSWORD');
 define('WM_PORTAL_APP_PASS_HASH', ''); // optional password_hash output
 define('WM_PORTAL_SESSION_DAYS', 30);
 ```
 
-The portal loader reads this automatically if present. This keeps secrets out of repo/webroot.
+The portal loader reads this automatically if present. This keeps secrets out of the repo and the web root.
 
-If you cannot create that file, fallback is `public/api/portal/config.php` (already prefilled).
+`public/api/portal/config.php` does not contain passwords. If this file is missing and the `WM_PORTAL_*` environment variables are not set, the portal returns a configuration error. Copy `public/api/portal/config.local.example.php`, replace every `CHANGE_ME` value, and rotate the MySQL and portal admin passwords if older copies of `config.php` were ever committed. See the example file for the other accepted paths (`config.local.php` next to the API, or environment variables).
 
 ## 5) Deploy
 

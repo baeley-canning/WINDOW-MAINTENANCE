@@ -1,40 +1,90 @@
 ---
 import Layout from "../../layouts/WMBase.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => post.data.listed !== false)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
 const title = "Services | Aluminium window & door repairs Wellington";
-const description = "Single and double-glazed aluminium window/sliding door repairs, window handles/locks (incl. Yale), and lock picking across Wellington.";
+const description = "Window Maintenance services: aluminium window and sliding door repairs, ranchsliders, reseals, glass, hardware and lock picking across Wellington.";
 const canonical = "https://windowmaintenance.co.nz/services/";
+
+const services = [
+  { href: "/services/sliding-door-repairs/", title: "Sliding and ranchslider door repairs", copy: "Rollers, tracks, dropped panels, door handles and locks so the door glides and latches again." },
+  { href: "/services/window-repairs/", title: "Aluminium window repairs", copy: "Awning stays, hinges, sash handles, Yale locks and windows that rattle or will not close." },
+  { href: "/services/joinery-repairs/", title: "Aluminium joinery repairs", copy: "Single- and double-glazed windows and doors when the fault is hardware, seals or alignment rather than the whole frame." },
+  { href: "/services/mitre-reseal/", title: "Mitre and sill reseal", copy: "Leaks at mitred corners and sills, opened up and resealed properly instead of another bead of silicone." },
+  { href: "/services/hardware-wedge-replacement/", title: "Handles, locks and wedges", copy: "Window and door handles, Yale hardware, wedges, keepers and other parts matched to the joinery." },
+  { href: "/services/glass-replacement/", title: "Glass replacement", copy: "Broken or cracked panes, Stippolyte, safety glass, foggy double glazing and mirror glass." },
+  { href: "/services/lock-picking/", title: "Lock picking and lockout entry", copy: "Non-destructive entry for compatible locks, then a new cylinder if the lock has failed. We only open a door when occupancy or authority is verified." },
+  { href: "/stays/", title: "Awning stays and hinges", copy: "Bent or tired stays and restrictors replaced so the sash holds its position and still seals." },
+  { href: "/leaks/", title: "Draughts and leaks", copy: "Wedges, seals and sash alignment when the wind whistles through or water tracks in." },
+  { href: "/security/", title: "Security stays", copy: "Restrictors that limit how far a window opens, for child safety and ground-floor security." },
+];
+
+const areas = [
+  { href: "/areas/central-wellington/", title: "Central Wellington", copy: "Apartments, rentals and hillside homes." },
+  { href: "/areas/lower-hutt/", title: "Lower Hutt", copy: "Ranchsliders, handles and leaks across the valley." },
+  { href: "/areas/upper-hutt/", title: "Upper Hutt", copy: "Stays, locks and draughts in family homes." },
+  { href: "/areas/porirua/", title: "Porirua", copy: "Salt-air hardware and coastal sill leaks." },
+  { href: "/areas/petone/", title: "Petone", copy: "Harbour wind, seized locks and rattling windows." },
+  { href: "/areas/kapiti/", title: "Kāpiti Coast", copy: "Ranchsliders, reseals and beach-house joinery." },
+];
+
+const formatDate = (value: Date) =>
+  new Date(value).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" });
 ---
 <Layout title={title} description={description} canonical={canonical}>
   <Breadcrumbs />
-  <main class="mx-auto max-w-4xl px-6 py-12">
-    <h1 class="text-3xl font-extrabold">Services</h1>
-    <p class="mt-4 text-slate-700">Professional single- and double-glazed aluminium joinery repairs and replacements across Wellington.</p>
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
-      {[
-        {href:'/services/sliding-door-repairs/', title:'Sliding/Ranchslider Door Repairs', blurb:'Rollers, tracks, alignment, door handles & locks.', explain:'We replace worn rollers, repair dented tracks, re‑align doors and service door handles/locks for smooth sliding.'},
-        {href:'/services/window-repairs/', title:'Aluminium Window Repairs', blurb:'Stays, hinges, latches & draught fixes.', explain:'Fix rattles and draughts, replace stays/hinges, adjust latches and seal gaps.'},
-        {href:'/services/joinery-repairs/', title:'Aluminium Joinery Repairs', blurb:'Handles, locks, rollers & seals.', explain:'Joinery repairs for windows/doors: handles, locks, rollers, wedges and leak fixes.'},
-        {href:'/services/mitre-reseal/', title:'Mitre & Sill Reseal (Leaks)', blurb:'Stops leaks at mitred corners & sills.', explain:'Open the joinery, back-seal mitres, re-seal sills, keep drainage open, hose-test.'},
-        {href:'/stays/', title:'Stays & Hinges', blurb:'Awning stays, restrictors & hinge service.', explain:'Replace bent awning stays and fit restrictors; windows open, hold position and seal properly.'},
-        {href:'/leaks/', title:'Draughts & Leaks', blurb:'Seal, wedge and alignment fixes.', explain:'Replace glazing wedges/seals and re‑align sashes to stop draughts and leaks.'},
-        {href:'/security/', title:'Security Stays', blurb:'Limit opening for safety & security.', explain:'Install restrictors to limit opening for child safety and ground‑floor security.'},
-        {href:'/services/hardware-wedge-replacement/', title:'Hardware & Wedge Replacement', blurb:'Window/door handles, Yale window locks, wedges & seals.', explain:'Supply and fit window handles, door handles, Yale window locks, safety stays, wedges and seals matched to your joinery.'},
-        {href:'/services/glass-replacement/', title:'Glass Replacement', blurb:'Broken glass, Stippolyte, safety glass & mirrors.', explain:'Replace broken, cracked or fogged glass in aluminium windows and doors, including obscure and Stippolyte glass, safety glass, double-glazed units and mirror glass.'},
-        {href:'/services/lock-picking/', title:'Lock Picking & Lockout Entry', blurb:'Non-destructive entry for locked doors.', explain:'Locked out? We pick compatible locks and restore entry with minimal damage, then service or replace cylinders if needed.'},
-      ].map(item => (
-        <details class="group relative rounded-lg bg-[var(--brand-surface)] p-6 ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:bg-[var(--brand-surface)] hover:shadow-lg hover:shadow-black/20">
-          <summary class="cursor-pointer list-none pr-8">
-            <div class="absolute right-3 top-3 card-info rounded-full bg-blue-50 px-2 py-1 text-blue-600">i</div>
-            <h2 class="font-semibold text-slate-900">{item.title}</h2>
-            <p class="mt-2 text-sm text-slate-700">{item.blurb}</p>
-          </summary>
-          {/* Single explain block: shows on mobile when open, and on desktop hover */}
-          <div class="mt-3 hidden text-sm text-slate-700 md:block md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-300 md:group-hover:max-h-40 md:group-hover:opacity-100 group-open:block md:group-open:max-h-40 md:group-open:opacity-100">
-            {item.explain} <a href={item.href} class="ml-2 text-blue-600 underline">Learn more</a>
-          </div>
-        </details>
-      ))}
-    </div>
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <h1 class="text-3xl font-extrabold">Aluminium window and door repairs</h1>
+    <p class="mt-4 max-w-3xl text-slate-700">Window Maintenance repairs aluminium windows and sliding doors across Wellington, rather than replacing the whole frame. Most jobs are worn rollers, bent awning stays, failed handles and locks, draughts, or leaks at mitred corners and sills. We work on single- and double-glazed joinery in homes and rentals from central Wellington out to the Kāpiti Coast.</p>
+    <p class="mt-3 max-w-3xl text-slate-700">Pick the job that matches the problem, or send a short note from any page and we will point you to the right repair. Same-day replies during business hours, 09:00–17:00, seven days. Call <a class="text-blue-700 underline" href="tel:+6421638205" data-cta="call">021 638 205</a>, <a class="text-blue-700 underline" href="https://wa.me/6421638205" target="_blank" rel="noopener noreferrer">WhatsApp</a>, or <a class="text-blue-700 underline" href="/contact/">request a quote</a>.</p>
+
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold">Every repair we do</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {services.map((item) => (
+          <a href={item.href} class="card-link rounded-lg bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200">
+            <h3 class="font-semibold text-slate-900">{item.title}</h3>
+            <p class="mt-2 text-sm text-slate-700">{item.copy}</p>
+            <span class="mt-3 inline-flex text-sm font-semibold text-blue-700">Open service &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">Where we work</h2>
+      <p class="mt-3 max-w-3xl text-slate-700">The same repairs, booked locally. Each area page covers the suburbs we visit and the faults that show up there.</p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {areas.map((area) => (
+          <a href={area.href} class="card-link rounded-lg bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200">
+            <h3 class="font-semibold text-slate-900">{area.title}</h3>
+            <p class="mt-2 text-sm text-slate-700">{area.copy}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">Recent guides</h2>
+      <p class="mt-3 max-w-3xl text-slate-700">Short notes from jobs around Wellington: what failed, and what we repaired.</p>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.slug}/`} class="card-link block rounded-lg bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200">
+              <h3 class="font-semibold text-slate-900">{post.data.title}</h3>
+              <p class="mt-1 text-xs text-slate-500">{formatDate(post.data.pubDate)}</p>
+              {post.data.description && <p class="mt-2 text-sm text-slate-700">{post.data.description}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="mt-4 inline-flex text-sm font-semibold text-blue-700" href="/blog/">All guides &rarr;</a>
+    </section>
   </main>
 </Layout>

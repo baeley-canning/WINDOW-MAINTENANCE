@@ -183,6 +183,13 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"rusted-corroded-hinges-wellington.md": {
+	id: "rusted-corroded-hinges-wellington.md";
+  slug: "rusted-corroded-hinges-wellington";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 "sash-window-rebuild-wellington.md": {
 	id: "sash-window-rebuild-wellington.md";
   slug: "sash-window-rebuild-wellington";
@@ -200,6 +207,13 @@ declare module 'astro:content' {
 "sliding-door-sticking.md": {
 	id: "sliding-door-sticking.md";
   slug: "sliding-door-sticking";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
+"uv-damaged-glazing-wedges-wellington.md": {
+	id: "uv-damaged-glazing-wedges-wellington.md";
+  slug: "uv-damaged-glazing-wedges-wellington";
   body: string;
   collection: "blog";
   data: InferEntrySchema<"blog">

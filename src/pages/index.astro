@@ -1,13 +1,13 @@
 ---
 import Layout from "../layouts/WMBase.astro";
-import { BUSINESS } from "../data/business";
+import { BUSINESS, SITE_URL } from "../data/business";
 import ContactCTA from "../components/ContactCTA.astro";
 import Picture from "../components/Picture.astro";
 import FAQ from "../components/FAQ.astro";
 import QuoteInline from "../components/QuoteInline.astro";
 
-const title = "Aluminium Window & Sliding Door Repairs in Wellington Region";
-const description = "Wellington aluminium window and sliding door repairs: handles, locks, rollers, mitre reseals and lock picking. Covering Hutt Valley, Porirua and Kāpiti.";
+const title = "Window Maintenance | Wellington Aluminium Window & Sliding Door Repairs";
+const description = "Window Maintenance repairs aluminium windows and sliding doors in Wellington: ranchsliders, rollers, locks, leaks and reseals across Hutt Valley, Porirua and Kāpiti.";
 const canonical = "https://windowmaintenance.co.nz/";
 
 const localBusiness = BUSINESS;
@@ -15,8 +15,11 @@ const localBusiness = BUSINESS;
 const website = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
   url: canonical,
   name: "Window Maintenance",
+  inLanguage: "en-NZ",
+  publisher: { "@id": `${SITE_URL}/#business` },
 };
 
 const services = [
@@ -78,7 +81,7 @@ const faqSchema = {
         <div>
           <p class="text-sm font-semibold text-blue-700">Wellington single &amp; double-glazed aluminium joinery specialists</p>
           <h1 class="mt-4 text-4xl font-bold leading-tight text-slate-900 md:text-5xl">Sliding door and aluminium window repairs done right.</h1>
-          <p class="mt-4 text-lg text-slate-700">Repairs for single- and double-glazed aluminium windows and sliding doors in Wellington homes and rentals. Sticking ranchsliders, windows that won't close or lock, broken handles and stays, draughts and leaks: we fix the part that failed, so you don't have to replace the whole window or door. We cover Wellington, the Hutt Valley, Porirua and Kāpiti.</p>
+          <p class="mt-4 text-lg text-slate-700">Window Maintenance repairs single- and double-glazed aluminium windows and sliding doors in Wellington homes and rentals. Sticking ranchsliders, windows that won't close or lock, broken handles and stays, draughts and leaks: we fix the part that failed, so you don't have to replace the whole window or door. We cover Wellington, the Hutt Valley, Porirua, Petone and the Kāpiti Coast.</p>
           <div class="mt-6 flex flex-wrap items-center gap-4">
             <a href="tel:+6421638205" id="cta-call-home" data-cta="call" class="btn btn-primary">Call 021 638 205</a>
             <a href="/contact/" class="btn btn-secondary">Get a fast quote</a>

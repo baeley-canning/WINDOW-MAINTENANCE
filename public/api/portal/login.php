@@ -19,8 +19,9 @@ if ((string)WM_PORTAL_APP_PASS_HASH !== '') {
     $passOk = password_verify($password, (string)WM_PORTAL_APP_PASS_HASH);
 }
 
-if (!$passOk && (string)WM_PORTAL_APP_PASS !== '') {
-    $passOk = hash_equals((string)WM_PORTAL_APP_PASS, $password);
+$plainPassword = (string)WM_PORTAL_APP_PASS;
+if (!$passOk && $plainPassword !== '' && !wm_portal_setting_missing($plainPassword)) {
+    $passOk = hash_equals($plainPassword, $password);
 }
 
 if (!$userOk || !$passOk) {
