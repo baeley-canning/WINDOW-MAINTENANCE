@@ -43,8 +43,11 @@ const allSchemas = providedTypes.has("LocalBusiness") || providedTypes.has("Home
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/inter/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- LCP text is Inter (the hero paragraph, including the Kāpiti macron) and headings are Bitter.
+         Preload only those files. Inter 700 was preloaded but nothing above the fold uses it, so it
+         competed with the paragraph font on slow mobile connections. -->
+    <link rel="preload" href="/fonts/inter/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
+    <link rel="preload" href="/fonts/inter/inter-latin-ext-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
     <link rel="preload" href="/fonts/bitter/bitter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="msapplication-TileColor" content="#1d5876" />
     <meta property="og:site_name" content={siteName} />
@@ -60,14 +63,41 @@ const allSchemas = providedTypes.has("LocalBusiness") || providedTypes.has("Home
     {allSchemas.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)}></script>
     ))}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-69S1NYW3V6"></script>
+    <!-- Google tag. The stub queues page_view and later events into dataLayer.
+         gtag.js (~200KB) and Ahrefs stay off the LCP path: they load on the first
+         input, or 7s after load if the visitor never taps. gtag.js flushes the queue,
+         so events that happen first are not dropped. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
       window.gtag("config", "G-69S1NYW3V6");
       window.gtag("config", "AW-16889477810");
+
+      window.__wmLoadTags = function () {
+        if (window.__wmTagsStarted) return;
+        window.__wmTagsStarted = true;
+        if (window.__wmTagsTimer) {
+          window.clearTimeout(window.__wmTagsTimer);
+          window.__wmTagsTimer = 0;
+        }
+        var gtagScript = document.createElement("script");
+        gtagScript.async = true;
+        gtagScript.src = "https://www.googletagmanager.com/gtag/js?id=G-69S1NYW3V6";
+        document.head.appendChild(gtagScript);
+        var ahrefs = document.createElement("script");
+        ahrefs.async = true;
+        ahrefs.src = "https://analytics.ahrefs.com/analytics.js";
+        ahrefs.setAttribute("data-key", "1qYp7UMQiOWTjRN9OG1kOQ");
+        document.head.appendChild(ahrefs);
+      };
+      var armTags = function () {
+        window.__wmTagsTimer = window.setTimeout(window.__wmLoadTags, 7000);
+      };
+      if (document.readyState === "complete") armTags();
+      else window.addEventListener("load", armTags, { once: true });
+      window.addEventListener("pointerdown", window.__wmLoadTags, { capture: true, once: true, passive: true });
+      window.addEventListener("keydown", window.__wmLoadTags, { capture: true, once: true, passive: true });
 
       window.gtag_report_conversion = function (url) {
         var callback = function () {
@@ -100,7 +130,6 @@ const allSchemas = providedTypes.has("LocalBusiness") || providedTypes.has("Home
         return window.gtag_report_conversion();
       };
     </script>
-    <script src="https://analytics.ahrefs.com/analytics.js" data-key="1qYp7UMQiOWTjRN9OG1kOQ" async></script>
   </head>
   <body class="min-h-screen selection:bg-blue-600/30 bg-[var(--brand-bg)] text-[var(--brand-text)]">
     {showHeader && (
@@ -252,6 +281,7 @@ const allSchemas = providedTypes.has("LocalBusiness") || providedTypes.has("Home
           document.addEventListener("click", function (e) {
             var a = e.target && e.target.closest && e.target.closest("a[href]");
             if (!a || !window.gtag) return;
+            if (typeof window.__wmLoadTags === "function") window.__wmLoadTags();
             var href = a.href || a.getAttribute("href") || "";
             var eventName = eventForHref(href);
             if (!eventName) return;
@@ -349,6 +379,7 @@ const allSchemas = providedTypes.has("LocalBusiness") || providedTypes.has("Home
 
           var trackLead = function (form) {
             var source = form.getAttribute("data-form-source") || "quote_form";
+            if (typeof window.__wmLoadTags === "function") window.__wmLoadTags();
             if (!window.gtag) {
               goToThanks();
               return;
