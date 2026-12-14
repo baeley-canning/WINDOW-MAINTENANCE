@@ -16,6 +16,7 @@ const h = height ?? dims?.h;
     alt={alt}
     loading={loading}
     decoding="async"
+    fetchpriority={loading === "eager" ? "high" : "low"}
     width={w}
     height={h}
     class={className}
