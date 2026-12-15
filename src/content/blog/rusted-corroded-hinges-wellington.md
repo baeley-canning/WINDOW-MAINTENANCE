@@ -17,10 +17,7 @@ A rusty hinge rarely fails on its own. As the pivots seize and the plates corrod
 Caught early, this is a straightforward, inexpensive repair. Left alone, one rusty hinge can take the handle, the seals and the fixings with it.
 
 <figure>
-  <picture>
-    <source type="image/webp" srcset="/img/corroded-aluminium-hinge-measure.webp" />
-    <picture><source type="image/webp" srcset="/img/corroded-aluminium-hinge-measure-800.webp" /><img src="/img/corroded-aluminium-hinge-measure-800.jpg" alt="Corroded black hinge on an aluminium door in Wellington being measured with a tape before replacement" width="800" height="1067" decoding="async" /></picture>
-  </picture>
+  <img src="/img/corroded-aluminium-hinge-measure-800.webp" alt="Corroded black hinge on an aluminium door in Wellington being measured with a tape before replacement" width="800" height="1067" decoding="async" />
   <figcaption>Corrosion blooming through the powder coat on an aluminium door hinge, measured up on site before we order the replacement.</figcaption>
 </figure>
 

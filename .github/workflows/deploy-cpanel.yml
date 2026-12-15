@@ -30,6 +30,11 @@ jobs:
           port: 21
           server-dir: ${{ secrets.CPANEL_FTP_PATH }}
           local-dir: dist/
+          # The action stores this state file on the server and deletes paths that
+          # were in the previous deploy but are gone from dist. That removes
+          # /portal/ and /api/portal/ files this workflow uploaded. Files placed
+          # on the server outside the action are left in place; .htaccess
+          # returns 410 Gone for those URLs.
           state-name: .ftp-deploy-sync-state.json
           exclude: |
             **/.git*

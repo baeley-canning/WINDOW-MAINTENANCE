@@ -10,7 +10,3 @@ dist
 
 # Archives / backups
 *.zip
-
-# Portal secrets. Use config.local.example.php as the template.
-public/api/portal/config.local.php
-**/portal-config.local.php
