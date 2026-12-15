@@ -4,7 +4,7 @@ description: "Hidden in-frame security stays look cleaner, leave no exposed hole
 pubDate: 2026-01-22
 updatedDate: 2026-12-06
 ---
-<figure><picture><source type="image/webp" srcset="/img/security-stay-installed-800.webp" /><img src="/img/security-stay-installed-800.jpg" alt="In-frame security stay installed in an aluminium window" width="800" height="1067" decoding="async" /></picture></figure>
+<figure><img src="/img/security-stay-installed-800.webp" alt="In-frame security stay installed in an aluminium window" width="800" height="1067" decoding="async" /></figure>
 
 Security stays (restrictors) are one of the simplest upgrades for safer ventilation. On aluminium windows, you usually have two options: **in-frame (hidden) security stays** or **face-mounted stays**. They both limit opening for child safety and security, but they do not look the same once the job is done.
 

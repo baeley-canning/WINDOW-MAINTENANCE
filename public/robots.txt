@@ -1,41 +1,25 @@
 User-agent: *
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 User-agent: Googlebot
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /portal/
-Disallow: /api/portal/
 
 Sitemap: https://windowmaintenance.co.nz/sitemap-index.xml

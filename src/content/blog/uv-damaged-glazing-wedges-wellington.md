@@ -46,10 +46,7 @@ Silicone over the gaps is the fix most people reach for, and it doesn't last. It
 Wedge replacement isn't a DIY job either. The wedge is what holds the glass in, so taking it out of an old window puts the pane at risk of moving, cracking or coming out of the frame. There are also dozens of wedge profiles across the different joinery systems in Wellington. Fit the wrong one and the window leaks again or the glass gets stressed. We identify your joinery, carry the common profiles on the van and fit wedge suited to windows that sit in full sun.
 
 <figure>
-  <picture>
-    <source type="image/webp" srcset="/img/glazing-wedge.webp" />
-    <img src="/img/glazing-wedge.jpg" alt="Glazing wedge profile used to hold and seal glass in aluminium joinery" width="1000" height="710" loading="lazy" decoding="async" />
-  </picture>
+  <img src="/img/glazing-wedge.webp" alt="Glazing wedge profile used to hold and seal glass in aluminium joinery" width="1000" height="710" loading="lazy" decoding="async" />
   <figcaption>Glazing wedge comes in a lot of different profiles. The replacement has to match your joinery.</figcaption>
 </figure>
 
