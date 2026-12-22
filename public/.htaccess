@@ -39,6 +39,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^(stays|leaks|security)$ /$1/ [R=301,L]
   RewriteRule ^services/mitre-reseal\.html$ /services/mitre-reseal/ [R=301,L]
   RewriteRule ^sitemap(\.xml)?$ /sitemap-index.xml [R=301,L]
+  RewriteRule ^review/?$ /reviews/ [R=301,L]
+  RewriteRule ^reviews$ /reviews/ [R=301,L]
 </IfModule>
 
 <IfModule mod_expires.c>

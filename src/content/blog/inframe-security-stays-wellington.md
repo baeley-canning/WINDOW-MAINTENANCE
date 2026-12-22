@@ -46,7 +46,7 @@ Security stays work alongside the main friction stays that carry the sash. If th
 ## Which option is right for your windows?
 We check your aluminium profile and recommend the best fit. If in-frame stays are suitable, we will install them for the cleanest finish. If face-mounted stays are required, we fit them neatly and match finishes where possible.
 
-Send us the number of windows, which rooms they’re in and a photo of one of them, and we can usually quote before we visit. We fit security stays across Wellington, Porirua, Lower Hutt, Upper Hutt, Petone and Kāpiti.
+Send us the number of windows, which rooms they’re in and a photo of one of them, and we can usually quote before we visit. We fit security stays across Wellington, Porirua, Lower Hutt, Upper Hutt, Petone, Tītahi Bay, Plimmerton and Kāpiti as far as Paraparaumu.
 
 If you want a quote, see our <a href="/security/">security stays service</a>, read about <a href="/stays/">awning stays and hinges</a>, or <a href="/contact/">get a fast quote here</a>.
 

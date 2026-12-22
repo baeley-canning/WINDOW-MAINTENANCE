@@ -12,7 +12,7 @@ const canonical = "https://windowmaintenance.co.nz/services/lock-picking/";
 const faqItems = [
   {
     q: "Do you offer lock picking across Wellington?",
-    a: "Yes. We provide lock picking and lockout entry across Wellington, Porirua, Lower Hutt, Upper Hutt, Petone and Kāpiti for compatible residential locks."
+    a: "Yes. We provide lock picking and lockout entry across Wellington, Porirua, Lower Hutt, Upper Hutt, Petone, Tītahi Bay, Plimmerton and Kāpiti as far as Paraparaumu for compatible residential locks."
   },
   {
     q: "Can you replace the cylinder if the lock cannot be picked cleanly?",
@@ -21,6 +21,18 @@ const faqItems = [
   {
     q: "Do you need proof before opening a door?",
     a: "Yes. We only provide entry when occupancy or authority for the property can be verified."
+  },
+  {
+    q: "Do you work on aluminium ranchslider and entrance door locks?",
+    a: "Yes. A lot of Wellington lockouts are aluminium joinery: a ranchslider that will not unlock, a euro cylinder that turns without throwing the lock, or a Yale night latch that has worn. We open compatible locks where we can, then repair or replace the failed hardware."
+  },
+  {
+    q: "What if the key is broken in the lock?",
+    a: "Call or WhatsApp with a photo if you can. A broken key, a cylinder that spins, or a lock that has been forced are different jobs. We will say whether picking is suitable or whether the cylinder needs to come out."
+  },
+  {
+    q: "Are you a 24-hour locksmith?",
+    a: "No. Hours are 09:00–17:00, seven days. If you are locked out during those hours, call 021 638 205. Outside those hours, leave a message and we will reply when we are next available."
   }
 ];
 
@@ -50,7 +62,10 @@ const serviceSchema = {
     { "@type": "Place", name: "Lower Hutt" },
     { "@type": "Place", name: "Upper Hutt" },
     { "@type": "Place", name: "Petone" },
-    { "@type": "Place", name: "Kāpiti" }
+    { "@type": "Place", name: "Tītahi Bay" },
+    { "@type": "Place", name: "Plimmerton" },
+    { "@type": "Place", name: "Kāpiti" },
+    { "@type": "Place", name: "Paraparaumu" }
   ],
   provider: { "@id": "https://windowmaintenance.co.nz/#business" },
 };
@@ -60,8 +75,8 @@ const serviceSchema = {
   <Breadcrumbs />
 
   <main class="mx-auto max-w-4xl px-6 py-12">
-    <h1 class="text-3xl font-extrabold">Lock Picking, Lockouts & Door Lock Repair</h1>
-    <p class="mt-4 text-slate-700">This page covers residential lockouts, compatible lock picking, sticky cylinders and door lock repair across Wellington. If you are locked out, dealing with a failed cylinder or need a lock opened and repaired properly, this is the right page.</p>
+    <h1 class="text-3xl font-extrabold">Lock Picking, Lockouts & Door Lock Repair in Wellington</h1>
+    <p class="mt-4 text-slate-700">This page covers residential lockouts, compatible lock picking, sticky cylinders and door lock repair across Wellington. If you are locked out, dealing with a failed cylinder or need a lock opened and repaired properly, this is the right page. Hours are 09:00–17:00, seven days. Call <a class="text-blue-600 underline" href="tel:+6421638205" data-cta="call">021 638 205</a> or <a class="text-blue-600 underline" href="https://wa.me/6421638205" target="_blank" rel="noopener noreferrer">WhatsApp</a> if you are stuck outside.</p>
 
     <section class="mt-8 grid gap-4 sm:grid-cols-3">
       <div class="rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200">
@@ -78,12 +93,35 @@ const serviceSchema = {
       </div>
     </section>
 
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold">Lockouts on aluminium doors and ranchsliders</h2>
+      <p class="mt-3 text-slate-700">Most of the lock work we see is on the same aluminium joinery we repair every week. A ranchslider lock that no longer lines up, a euro cylinder on an entrance door, or a night latch that has worn are common. Sometimes the lock itself is fine and the door has dropped, so the latch misses the keeper. We check that before anyone talks about a new lock.</p>
+      <p class="mt-3 text-slate-700">Where the lock can be opened without damage, that is the first option. If the cylinder is worn, snapped or no longer matches the keys, we replace the cylinder or the related hardware and check the door still closes and latches. We carry common cylinders on the van. If you are comparing a keypad upgrade after a lockout, our guide to <a class="text-blue-600 underline" href="/blog/digital-locks-wellington-elok-yale-ydm-doric-de10/">digital locks in Wellington</a> covers Elock, Yale YDM and Doric DE10 fitment on aluminium doors.</p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold">Proof of occupancy or authority</h2>
+      <p class="mt-3 text-slate-700">We only open a door when occupancy or authority for the property can be verified. That is for your security and ours. Have ID ready, and if you are a tenant, property manager or tradesperson, tell us who authorised the visit. We will not pick a lock on a property we cannot confirm you are allowed to enter.</p>
+    </section>
+
+    <section class="mt-10 rounded-lg bg-[var(--brand-surface)] p-6 ring-1 ring-slate-200">
+      <h2 class="text-2xl font-bold">When picking is not the right first step</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-slate-700">
+        <li>The door has dropped and the latch is missing the keeper — that is often a <a class="text-blue-600 underline" href="/services/sliding-door-repairs/">sliding door repair</a> first.</li>
+        <li>The cylinder spins, the key is broken, or the lock has already been forced.</li>
+        <li>The hardware is a digital lock that needs a code, battery or override rather than picking.</li>
+        <li>We cannot verify that you are allowed to enter the property.</li>
+      </ul>
+    </section>
+
     <section class="mt-8 rounded-lg bg-[var(--brand-surface)] p-6 ring-1 ring-slate-200">
       <h2 class="text-2xl font-bold">Searches we commonly help with</h2>
       <p class="mt-3 text-slate-700">This page is aimed at local searches like lock picking Wellington, door lock repair Wellington, locked out of house Wellington, cylinder replacement, front door lock repair, lockout entry Porirua, lockout Lower Hutt and lock picking Kāpiti. It is not a general locksmith supply page; it is a local service page for people who need the door opened and the lock sorted.</p>
       <div class="mt-4 flex flex-wrap gap-3 text-sm">
         <a class="rounded-full border border-slate-200 px-3 py-2 text-slate-800 hover:border-blue-600 hover:text-blue-700" href="/services/hardware-wedge-replacement/">Handles, locks and hardware</a>
         <a class="rounded-full border border-slate-200 px-3 py-2 text-slate-800 hover:border-blue-600 hover:text-blue-700" href="/services/joinery-repairs/">Aluminium joinery repairs</a>
+        <a class="rounded-full border border-slate-200 px-3 py-2 text-slate-800 hover:border-blue-600 hover:text-blue-700" href="/services/sliding-door-repairs/">Sliding door repairs</a>
+        <a class="rounded-full border border-slate-200 px-3 py-2 text-slate-800 hover:border-blue-600 hover:text-blue-700" href="/services/window-repairs/">Aluminium window repairs</a>
       </div>
     </section>
 
@@ -103,14 +141,15 @@ const serviceSchema = {
 
     <section class="mt-8 space-y-3">
       <h2 class="text-2xl font-bold">Where we work</h2>
-      <p class="text-slate-700">We attend lockouts and door lock repairs across <a class="text-blue-600 underline" href="/areas/central-wellington/">Central Wellington</a>, <a class="text-blue-600 underline" href="/areas/porirua/">Porirua</a>, <a class="text-blue-600 underline" href="/areas/lower-hutt/">Lower Hutt</a>, <a class="text-blue-600 underline" href="/areas/upper-hutt/">Upper Hutt</a>, <a class="text-blue-600 underline" href="/areas/petone/">Petone</a> and <a class="text-blue-600 underline" href="/areas/kapiti/">Kāpiti</a>.</p>
-      <p class="text-slate-700">Related pages: <a class="text-blue-600 underline" href="/services/hardware-wedge-replacement/">Hardware and lock replacement</a> • <a class="text-blue-600 underline" href="/services/joinery-repairs/">Aluminium joinery repairs</a></p>
+      <p class="text-slate-700">We attend lockouts and door lock repairs across <a class="text-blue-600 underline" href="/areas/central-wellington/">Central Wellington</a>, <a class="text-blue-600 underline" href="/areas/porirua/">Porirua</a>, <a class="text-blue-600 underline" href="/areas/lower-hutt/">Lower Hutt</a>, <a class="text-blue-600 underline" href="/areas/upper-hutt/">Upper Hutt</a>, <a class="text-blue-600 underline" href="/areas/petone/">Petone</a>, <a class="text-blue-600 underline" href="/areas/titahi-bay/">Tītahi Bay</a>, <a class="text-blue-600 underline" href="/areas/plimmerton/">Plimmerton</a>, <a class="text-blue-600 underline" href="/areas/kapiti/">Kāpiti</a> and <a class="text-blue-600 underline" href="/areas/paraparaumu/">Paraparaumu</a>.</p>
+      <p class="text-slate-700">Related pages: <a class="text-blue-600 underline" href="/services/hardware-wedge-replacement/">Hardware and lock replacement</a> • <a class="text-blue-600 underline" href="/services/joinery-repairs/">Aluminium joinery repairs</a> • <a class="text-blue-600 underline" href="/services/sliding-door-repairs/">Sliding door repairs</a></p>
     </section>
 
     <section class="mt-8 space-y-3">
       <h2 class="text-2xl font-bold">Helpful guides</h2>
       <ul class="list-disc space-y-2 pl-5 text-slate-700">
         <li><a class="text-blue-600 underline" href="/blog/digital-locks-wellington-elok-yale-ydm-doric-de10/">Digital locks in Wellington: Elock, Yale YDM and Doric DE10</a></li>
+        <li><a class="text-blue-600 underline" href="/blog/sliding-door-repair-costs-wellington/">Sliding door repair costs in Wellington</a></li>
       </ul>
     </section>
   </main>

@@ -2,6 +2,7 @@
 import Layout from "../../layouts/WMBase.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import QuoteInline from "../../components/QuoteInline.astro";
+import { BUSINESS_ID } from "../../data/business";
 
 const AREA_DETAILS = {
   "central-wellington": {
@@ -19,21 +20,72 @@ const AREA_DETAILS = {
       { href: "/blog/awning-stay-repair-storm/", label: "Awning stay replacement after a storm" },
       { href: "/blog/sash-window-rebuild-wellington/", label: "Rebuilding a damaged sash with obsolete aluminium parts" },
     ],
+    related: [
+      { href: "/areas/petone/", label: "Petone" },
+      { href: "/areas/lower-hutt/", label: "Lower Hutt" },
+    ],
   },
   porirua: {
     title: "Porirua Window & Ranchslider Repairs | Salt-Air Joinery",
-    description: "Coastal aluminium window and sliding door repairs in Porirua, Titahi Bay, Plimmerton and Whitby. Corroded stays, sill leaks, rollers and seized locks.",
-    bestFor: "Coastal homes from Titahi Bay to Pukerua Bay, and newer streets in Aotea and Whitby, where salt air has seized the hardware.",
+    description: "Coastal aluminium window and sliding door repairs in Porirua, Tītahi Bay, Plimmerton and Whitby. Corroded stays, sill leaks, rollers and seized locks.",
+    bestFor: "Coastal homes from Tītahi Bay to Pukerua Bay, and newer streets in Aotea and Whitby, where salt air has seized the hardware.",
     repairs: "Corroded stays and hinges, leaking slider sills, worn rollers, and locks that have gummed up in the salt.",
     booking: "Name the suburb and send a photo of the hardware if you can. Call, WhatsApp or request a quote. Same-day replies during business hours.",
     intro: "We repair aluminium joinery across Porirua, including coastal suburbs where salt air, wind-driven rain and tired hardware show up quickly.",
     issues: ["corroded stays and hinges", "leaking slider sills", "rollers and locks worn by coastal exposure"],
-    suburbs: ["Titahi Bay", "Plimmerton", "Paremata", "Mana", "Camborne", "Pukerua Bay", "Whitby", "Aotea", "Papakowhai", "Ascot Park", "Elsdon", "Ranui", "Cannons Creek", "Waitangirua"],
-    homes: "Porirua's housing runs from 1960s and 70s homes in the older suburbs to newer subdivisions in Aotea and Whitby and beachside homes in Titahi Bay and Plimmerton. Many older houses have early aluminium joinery with hardware that is no longer made, so identifying the system and finding matching rollers, stays and handles is a regular part of a Porirua job.",
+    suburbs: ["Tītahi Bay", "Plimmerton", "Paremata", "Mana", "Camborne", "Pukerua Bay", "Whitby", "Aotea", "Papakowhai", "Ascot Park", "Elsdon", "Ranui", "Cannons Creek", "Waitangirua"],
+    homes: "Porirua's housing runs from 1960s and 70s homes in the older suburbs to newer subdivisions in Aotea and Whitby and beachside homes in Tītahi Bay and Plimmerton. Many older houses have early aluminium joinery with hardware that is no longer made, so identifying the system and finding matching rollers, stays and handles is a regular part of a Porirua job.",
     weather: "Homes facing the harbour or the open coast take salt spray and strong northwesterlies. Salt is the main enemy: it seizes roller bearings, corrodes stays and hinges, and builds up in sill drainage until water backs up inside. Stainless hardware and clear weep holes make repairs last much longer here.",
     guides: [
       { href: "/blog/wellington-sliding-door-weather-guide/", label: "What Wellington weather does to sliding doors" },
       { href: "/blog/rusted-corroded-hinges-wellington/", label: "Rusted and corroded window hinges" },
+    ],
+    related: [
+      { href: "/areas/titahi-bay/", label: "Tītahi Bay" },
+      { href: "/areas/plimmerton/", label: "Plimmerton" },
+    ],
+  },
+  "titahi-bay": {
+    title: "Tītahi Bay Window & Ranchslider Repairs | West Coast Salt",
+    description: "Aluminium window and sliding door repairs in Tītahi Bay. Salt-seized rollers, corroded stays, leaking sills and ranchsliders that take the Tasman weather.",
+    bestFor: "West-facing homes above the bay and streets closer to the beach, where salt spray and onshore wind wear hardware faster than inland Porirua.",
+    repairs: "Seized slider rollers, corroded awning stays, leaking sill corners, and window locks that have stiffened in the salt.",
+    booking: "Tell us if the windows face the beach or sit higher on the hill. Call, WhatsApp or send a photo of the door or stay.",
+    intro: "Tītahi Bay sits on the open west coast, so aluminium joinery here takes more salt and wind than harbour-side Porirua. We repair the windows and ranchsliders rather than pushing a full replacement.",
+    issues: ["salt-seized rollers on ranchsliders", "corroded stays and hinges", "sill leaks when the weather comes onshore"],
+    suburbs: ["Tītahi Bay", "Onepoto", "Takapuwahia", "Elsdon"],
+    homes: "Tītahi Bay is mostly established family housing, with older weatherboard homes and later aluminium joinery mixed through the streets above the bay. Many ranchsliders open toward the coast or a deck, so the door that gets used every day is also the one taking the weather. Matching rollers and stays on older systems is a normal part of the job.",
+    weather: "The bay faces west, so northwesterlies and salt spray arrive with little shelter. Roller bearings pack up, stays pit, and weep holes block with salt and grit. After a blow, we often find a slider that still runs but no longer seals, because the rollers have dropped and the panel is sitting out of square.",
+    guides: [
+      { href: "/blog/wellington-sliding-door-weather-guide/", label: "What Wellington weather does to sliding doors" },
+      { href: "/blog/rusted-corroded-hinges-wellington/", label: "Rusted and corroded window hinges" },
+      { href: "/blog/sliding-door-repair-costs-wellington/", label: "Sliding door repair costs in Wellington" },
+    ],
+    related: [
+      { href: "/areas/porirua/", label: "Porirua" },
+      { href: "/areas/plimmerton/", label: "Plimmerton" },
+    ],
+  },
+  plimmerton: {
+    title: "Plimmerton Window & Sliding Door Repairs | Beach Joinery",
+    description: "Aluminium window and ranchslider repairs in Plimmerton. Sandy tracks, salt-worn hardware, leaking beach-house sills and windows that will not latch.",
+    bestFor: "Village and beach houses, plus homes toward the Pauatahanui Inlet, where sand, salt and weekend use wear ranchsliders quickly.",
+    repairs: "Rollers ground down by sand, UV-tired glazing wedges, leaking slider sills, and stays or locks that have stiffened near the water.",
+    booking: "Name the street side if you can — beach, village or inlet. Call, WhatsApp or send photos of the track and the lock.",
+    intro: "Plimmerton jobs are usually coastal: ranchsliders onto decks, aluminium windows facing the inlet or the beach, and hardware that has lived in salt air for years.",
+    issues: ["sandy or pitted slider tracks", "salt-worn stays and locks", "leaks at the sill after a northerly"],
+    suburbs: ["Plimmerton", "Camborne", "Paremata", "Mana"],
+    homes: "Plimmerton mixes older baches and cottages with later family homes. A lot of the joinery is aluminium added or replaced over the years, and beach houses often have large sliders that sit unused through winter then get forced open in summer. Sand in the bottom track is common, and so is hardware that no longer matches what the local merchant stocks.",
+    weather: "The village sits between the coast and the inlet, so wind can come off the water from more than one direction. Sand blows into tracks, salt sits on stays and locks, and north-facing rubber hardens in the sun. A door that dragged last summer often has both worn rollers and a damaged track by the next season.",
+    guides: [
+      { href: "/blog/sliding-door-sticking/", label: "Sliding door sticking? How to tell what is wrong" },
+      { href: "/blog/uv-damaged-glazing-wedges-wellington/", label: "Sun-damaged glazing wedges" },
+      { href: "/blog/resealing-imported-sliders-wellington/", label: "Resealing leaking aluminium sliders" },
+    ],
+    related: [
+      { href: "/areas/porirua/", label: "Porirua" },
+      { href: "/areas/titahi-bay/", label: "Tītahi Bay" },
+      { href: "/areas/kapiti/", label: "Kāpiti Coast" },
     ],
   },
   "lower-hutt": {
@@ -51,6 +103,10 @@ const AREA_DETAILS = {
       { href: "/blog/sliding-door-repair-costs-wellington/", label: "Sliding door repair costs" },
       { href: "/blog/draft-proofing-wellington/", label: "Draft-proofing aluminium windows" },
     ],
+    related: [
+      { href: "/areas/petone/", label: "Petone" },
+      { href: "/areas/upper-hutt/", label: "Upper Hutt" },
+    ],
   },
   "upper-hutt": {
     title: "Upper Hutt Window Repairs | Stays, Locks & Draughts",
@@ -66,6 +122,9 @@ const AREA_DETAILS = {
     guides: [
       { href: "/blog/draft-proofing-wellington/", label: "Draft-proofing aluminium windows" },
       { href: "/blog/window-stays-replacement-guide/", label: "Do your window stays need replacing?" },
+    ],
+    related: [
+      { href: "/areas/lower-hutt/", label: "Lower Hutt" },
     ],
   },
   petone: {
@@ -83,6 +142,10 @@ const AREA_DETAILS = {
       { href: "/blog/wellington-sliding-door-weather-guide/", label: "What Wellington weather does to sliding doors" },
       { href: "/blog/resealing-imported-sliders-wellington/", label: "Resealing leaking aluminium sliders" },
     ],
+    related: [
+      { href: "/areas/lower-hutt/", label: "Lower Hutt" },
+      { href: "/areas/central-wellington/", label: "Central Wellington" },
+    ],
   },
   kapiti: {
     title: "Kāpiti Coast Window & Ranchslider Repairs | Window Maintenance",
@@ -99,6 +162,30 @@ const AREA_DETAILS = {
       { href: "/blog/uv-damaged-glazing-wedges-wellington/", label: "Sun-damaged glazing wedges" },
       { href: "/blog/sliding-door-sticking/", label: "Sliding door sticking? How to tell what is wrong" },
     ],
+    related: [
+      { href: "/areas/paraparaumu/", label: "Paraparaumu" },
+      { href: "/areas/plimmerton/", label: "Plimmerton" },
+    ],
+  },
+  paraparaumu: {
+    title: "Paraparaumu Window & Ranchslider Repairs | Window Maintenance",
+    description: "Aluminium window and sliding door repairs in Paraparaumu and Paraparaumu Beach. Deck ranchsliders, sandy tracks, UV-worn wedges and coastal hardware.",
+    bestFor: "Family homes in the town and beach houses toward Paraparaumu Beach, especially ranchsliders that open onto decks.",
+    repairs: "Worn rollers, sand in the track, hardened glazing wedges, wind-driven leaks, and stays or locks that have tired in the coastal air.",
+    booking: "Paraparaumu is the northern end of our coverage. Call, WhatsApp or send the suburb and a photo of the door or window.",
+    intro: "We repair aluminium windows and ranchsliders in Paraparaumu, at the northern end of the Kāpiti Coast coverage. Most jobs are worn hardware and tired seals, not a full joinery replacement.",
+    issues: ["ranchsliders that drag on sandy tracks", "UV-hardened wedges and draughts", "coastal stays, hinges and locks"],
+    suburbs: ["Paraparaumu", "Paraparaumu Beach", "Raumati Beach", "Raumati South"],
+    homes: "Paraparaumu has a lot of later housing with aluminium joinery throughout, plus older beach houses closer to the sand. Deck sliders get daily use, and beach-side homes often have more than one large ranchslider. When a door starts to drag, the rollers and the track usually need looking at together.",
+    weather: "The coast here gets strong sun and salt. North and west facing wedges shrink, sand works into tracks after a windy day, and hardware nearer the beach corrodes sooner than inland. We come as far north as Paraparaumu; if you are further up the coast, call and we will say whether we can help.",
+    guides: [
+      { href: "/blog/uv-damaged-glazing-wedges-wellington/", label: "Sun-damaged glazing wedges" },
+      { href: "/blog/sliding-door-repair-costs-wellington/", label: "Sliding door repair costs in Wellington" },
+      { href: "/blog/sliding-door-sticking/", label: "Sliding door sticking? How to tell what is wrong" },
+    ],
+    related: [
+      { href: "/areas/kapiti/", label: "Kāpiti Coast" },
+    ],
   },
 };
 
@@ -106,10 +193,13 @@ export function getStaticPaths() {
   const AREAS = [
     { slug: "central-wellington", name: "Central Wellington" },
     { slug: "porirua", name: "Porirua" },
+    { slug: "titahi-bay", name: "Tītahi Bay" },
+    { slug: "plimmerton", name: "Plimmerton" },
     { slug: "lower-hutt", name: "Lower Hutt" },
     { slug: "upper-hutt", name: "Upper Hutt" },
     { slug: "petone", name: "Petone" },
     { slug: "kapiti", name: "Kāpiti" },
+    { slug: "paraparaumu", name: "Paraparaumu" },
   ];
 
   return AREAS.map((area) => ({
@@ -123,8 +213,28 @@ const details = AREA_DETAILS[area.slug];
 const title = details.title;
 const description = details.description;
 const canonical = `https://windowmaintenance.co.nz/areas/${area.slug}/`;
+const locality = area.slug === "kapiti" ? "Kāpiti Coast" : area.name;
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `Aluminium window and sliding door repairs in ${area.name}`,
+  serviceType: "Aluminium window and sliding door repair",
+  description: details.description,
+  url: canonical,
+  areaServed: {
+    "@type": "Place",
+    name: area.name,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: locality,
+      addressRegion: "Wellington",
+      addressCountry: "NZ",
+    },
+  },
+  provider: { "@id": BUSINESS_ID },
+};
 ---
-<Layout title={title} description={description} canonical={canonical}>
+<Layout title={title} description={description} canonical={canonical} schema={[serviceSchema]}>
   <Breadcrumbs />
   <main class="mx-auto max-w-4xl px-6 py-12">
     <h1 class="text-3xl font-extrabold">Aluminium window and sliding door repairs in {area.name}</h1>
@@ -168,6 +278,21 @@ const canonical = `https://windowmaintenance.co.nz/areas/${area.slug}/`;
         <li class="rounded-xl bg-[var(--brand-surface)] p-4 ring-1 ring-slate-200"><a class="hover:text-blue-600" href="/services/lock-picking/">Lock picking and lockout entry in {area.name}</a></li>
       </ul>
     </section>
+
+    {details.related?.length > 0 && (
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold">Nearby areas</h2>
+        <p class="mt-3 text-slate-700">
+          {details.related.map((item, index) => (
+            <>
+              {index > 0 && (index === details.related.length - 1 ? " and " : ", ")}
+              <a class="text-blue-600 underline" href={item.href}>{item.label}</a>
+            </>
+          ))}
+          . See also the full <a class="text-blue-600 underline" href="/areas/">service area list</a>.
+        </p>
+      </section>
+    )}
 
     <section class="mt-8 grid gap-4 sm:grid-cols-3">
       <div class="rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200">

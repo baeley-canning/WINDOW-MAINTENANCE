@@ -1,7 +1,18 @@
 ---
+const CRUMB_LABELS: Record<string, string> = {
+  "titahi-bay": "Tītahi Bay",
+  kapiti: "Kāpiti",
+  "central-wellington": "Central Wellington",
+  "lower-hutt": "Lower Hutt",
+  "upper-hutt": "Upper Hutt",
+};
 const segments = Astro.url.pathname.replace(/\/+$/,'').split('/').filter(Boolean);
 let acc = '';
-const crumbs = segments.map((seg) => { acc += '/' + seg; return { label: seg.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()), href: acc + '/' }; });
+const crumbs = segments.map((seg) => {
+  acc += '/' + seg;
+  const label = CRUMB_LABELS[seg] || seg.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  return { label, href: acc + '/' };
+});
 const origin = Astro.site ? Astro.site.origin : "https://windowmaintenance.co.nz";
 const breadcrumbSchema = {
   "@context": "https://schema.org",
