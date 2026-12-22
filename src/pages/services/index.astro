@@ -2,6 +2,7 @@
 import Layout from "../../layouts/WMBase.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { getCollection } from "astro:content";
+import { AREA_LINKS } from "../../data/areas";
 
 const posts = (await getCollection("blog"))
   .filter((post) => post.data.listed !== false)
@@ -25,14 +26,7 @@ const services = [
   { href: "/security/", title: "Security stays", copy: "Restrictors that limit how far a window opens, for child safety and ground-floor security." },
 ];
 
-const areas = [
-  { href: "/areas/central-wellington/", title: "Central Wellington", copy: "Apartments, rentals and hillside homes." },
-  { href: "/areas/lower-hutt/", title: "Lower Hutt", copy: "Ranchsliders, handles and leaks across the valley." },
-  { href: "/areas/upper-hutt/", title: "Upper Hutt", copy: "Stays, locks and draughts in family homes." },
-  { href: "/areas/porirua/", title: "Porirua", copy: "Salt-air hardware and coastal sill leaks." },
-  { href: "/areas/petone/", title: "Petone", copy: "Harbour wind, seized locks and rattling windows." },
-  { href: "/areas/kapiti/", title: "Kāpiti Coast", copy: "Ranchsliders, reseals and beach-house joinery." },
-];
+const areas = AREA_LINKS;
 
 const formatDate = (value: Date) =>
   new Date(value).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" });
@@ -40,8 +34,8 @@ const formatDate = (value: Date) =>
 <Layout title={title} description={description} canonical={canonical}>
   <Breadcrumbs />
   <main class="mx-auto max-w-6xl px-6 py-12">
-    <h1 class="text-3xl font-extrabold">Aluminium window and door repairs</h1>
-    <p class="mt-4 max-w-3xl text-slate-700">Window Maintenance repairs aluminium windows and sliding doors across Wellington, rather than replacing the whole frame. Most jobs are worn rollers, bent awning stays, failed handles and locks, draughts, or leaks at mitred corners and sills. We work on single- and double-glazed joinery in homes and rentals from central Wellington out to the Kāpiti Coast.</p>
+    <h1 class="text-3xl font-extrabold">Aluminium window and door repairs in Wellington</h1>
+    <p class="mt-4 max-w-3xl text-slate-700">Window Maintenance repairs <a class="text-blue-700 underline" href="/services/window-repairs/">aluminium windows</a> and <a class="text-blue-700 underline" href="/services/sliding-door-repairs/">sliding doors</a> across Wellington, rather than replacing the whole frame. Most jobs are worn rollers, bent awning stays, failed handles and locks, draughts, or leaks at mitred corners and sills. We work on single- and double-glazed joinery in homes and rentals from central Wellington out to Tītahi Bay, Plimmerton and the Kāpiti Coast.</p>
     <p class="mt-3 max-w-3xl text-slate-700">Pick the job that matches the problem, or send a short note from any page and we will point you to the right repair. Same-day replies during business hours, 09:00–17:00, seven days. Call <a class="text-blue-700 underline" href="tel:+6421638205" data-cta="call">021 638 205</a>, <a class="text-blue-700 underline" href="https://wa.me/6421638205" target="_blank" rel="noopener noreferrer">WhatsApp</a>, or <a class="text-blue-700 underline" href="/contact/">request a quote</a>.</p>
 
     <section class="mt-10">

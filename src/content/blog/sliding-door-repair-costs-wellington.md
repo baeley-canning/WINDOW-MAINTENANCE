@@ -63,7 +63,7 @@ Sliding doors in rentals get heavy use, and a door that won’t lock is a securi
 
 ## Ready for a quote?
 
-We service Wellington, Porirua, Lower Hutt, Upper Hutt, Petone and Kāpiti. Same-week bookings where possible.
+We service Wellington, Porirua, Lower Hutt, Upper Hutt, Petone, Tītahi Bay, Plimmerton and Kāpiti as far as Paraparaumu. Same-week bookings where possible.
 
 - Book a quote: [Contact form](/contact/) or call **021 638 205**
 - Learn more: [Sliding/ranchslider door repairs](/services/sliding-door-repairs/)

@@ -5,9 +5,10 @@ import ContactCTA from "../components/ContactCTA.astro";
 import Picture from "../components/Picture.astro";
 import FAQ from "../components/FAQ.astro";
 import QuoteInline from "../components/QuoteInline.astro";
+import { AREA_LINKS } from "../data/areas";
 
-const title = "Window Maintenance | Wellington Aluminium Window & Sliding Door Repairs";
-const description = "Window Maintenance repairs aluminium windows and sliding doors in Wellington: ranchsliders, rollers, locks, leaks and reseals across Hutt Valley, Porirua and Kāpiti.";
+const title = "Window Maintenance Wellington | Window Repair & Sliding Doors";
+const description = "Window repair in Wellington for aluminium windows and sliding doors. Locks, leaks and reseals across the Hutt, Porirua, Tītahi Bay, Plimmerton and Kāpiti.";
 const canonical = "https://windowmaintenance.co.nz/";
 
 const localBusiness = BUSINESS;
@@ -42,18 +43,11 @@ const popularSearches = [
   { href: "/services/lock-picking/", title: "Lock picking Wellington", copy: "For compatible residential lockouts where you need access without unnecessary damage." },
 ];
 
-const areaLinks = [
-  { href: "/areas/central-wellington/", title: "Central Wellington", copy: "Rental repairs, sticking sliders and older aluminium joinery in city apartments and hillside homes." },
-  { href: "/areas/lower-hutt/", title: "Lower Hutt", copy: "Ranchslider rollers, window handles and leak repairs across Lower Hutt suburbs and coastal streets." },
-  { href: "/areas/upper-hutt/", title: "Upper Hutt", copy: "Window stays, locks and draught fixes for family homes and investment properties in Upper Hutt." },
-  { href: "/areas/porirua/", title: "Porirua", copy: "Corroded hardware, ranchslider repairs and sill leaks fixed across Porirua and nearby coastal areas." },
-  { href: "/areas/petone/", title: "Petone", copy: "Salt-air hardware issues, seized locks and rattling aluminium windows repaired without the sales pitch." },
-  { href: "/areas/kapiti/", title: "Kapiti", copy: "Kapiti aluminium door, ranchslider and window repairs, plus lockouts and reseals where wind-driven rain gets in." },
-];
+const areaLinks = AREA_LINKS;
 
 const faqs = [
   { q: "Do you repair single and double glazed aluminium joinery?", a: "Yes. We work on both single- and double-glazed aluminium windows and doors, including rollers, seals, hardware and alignment." },
-  { q: "Do you work across the whole Wellington region?", a: "Yes. We cover Central Wellington, the Hutt Valley, Porirua, Petone and Kāpiti every week." },
+  { q: "Do you work across the whole Wellington region?", a: "Yes. We cover Central Wellington, the Hutt Valley, Porirua, Petone, Tītahi Bay, Plimmerton and the Kāpiti Coast as far north as Paraparaumu every week." },
   { q: "How fast can you quote?", a: "Send photos or describe the issue and we usually reply the same day. Emergency call-outs are available for stuck sliders." },
   { q: "Can you source older aluminium parts?", a: "We stock common profiles and work with national suppliers to match out-of-production rollers, wedges, handles and locks." },
   { q: "What happens if glass breaks while you are working on it?", a: "Most glass we work on is older and can have hidden edge damage or movement in the frame. We take care, but sometimes a pane can crack during normal repair or adjustment. If glass breaks during normal work on existing or aged glass, replacement glass and reglazing are charged at standard rates. If we clearly damage a sound pane through a mistake on our part, we will discuss a fair way forward. Nothing here affects your rights under New Zealand consumer law." },
@@ -80,8 +74,8 @@ const faqSchema = {
       <div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
         <div>
           <p class="text-sm font-semibold text-blue-700">Wellington single &amp; double-glazed aluminium joinery specialists</p>
-          <h1 class="mt-4 text-4xl font-bold leading-tight text-slate-900 md:text-5xl">Sliding door and aluminium window repairs done right.</h1>
-          <p class="mt-4 text-lg text-slate-700">Window Maintenance repairs single- and double-glazed aluminium windows and sliding doors in Wellington homes and rentals. Sticking ranchsliders, windows that won't close or lock, broken handles and stays, draughts and leaks: we fix the part that failed, so you don't have to replace the whole window or door. We cover Wellington, the Hutt Valley, Porirua, Petone and the Kāpiti Coast.</p>
+          <h1 class="mt-4 text-4xl font-bold leading-tight text-slate-900 md:text-5xl">Window repair and maintenance in Wellington</h1>
+          <p class="mt-4 text-lg text-slate-700">Window Maintenance repairs single- and double-glazed <a class="text-blue-700 underline" href="/services/window-repairs/">aluminium windows</a> and <a class="text-blue-700 underline" href="/services/sliding-door-repairs/">sliding doors</a> in Wellington homes and rentals. Sticking ranchsliders, windows that won't close or lock, broken handles and stays, draughts and leaks: we fix the part that failed, so you don't have to replace the whole window or door. We cover Wellington, the Hutt Valley, Porirua, Petone, Tītahi Bay, Plimmerton and the Kāpiti Coast as far as Paraparaumu.</p>
           <div class="mt-6 flex flex-wrap items-center gap-4">
             <a href="tel:+6421638205" id="cta-call-home" data-cta="call" class="btn btn-primary">Call 021 638 205</a>
             <a href="/contact/" class="btn btn-secondary">Get a fast quote</a>
@@ -194,9 +188,11 @@ const faqSchema = {
     <div class="mx-auto max-w-6xl px-6 py-16">
       <p class="text-sm font-semibold text-blue-700">Guides</p>
       <h2 class="mt-2 text-3xl font-bold">Helpful repair guides for Wellington homes</h2>
-      <p class="mt-3 text-slate-700">Practical tips on rollers, seals and joinery issues we see every week in Wellington, Porirua and the Hutt Valley.</p>
+      <p class="mt-3 text-slate-700">Practical tips on rollers, seals, locks and joinery issues we see every week in Wellington, Porirua and the Hutt Valley.</p>
       <div class="mt-8 grid gap-4 md:grid-cols-3">
         <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200 font-medium text-slate-800 hover:text-blue-700" href="/blog/sliding-door-repair-costs-wellington/">Sliding door repair costs in Wellington</a>
+        <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200 font-medium text-slate-800 hover:text-blue-700" href="/blog/digital-locks-wellington-elok-yale-ydm-doric-de10/">Digital locks in Wellington: Elock, Yale YDM and Doric DE10</a>
+        <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200 font-medium text-slate-800 hover:text-blue-700" href="/blog/inframe-security-stays-wellington/">In-frame security stays vs face-mounted stays</a>
         <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200 font-medium text-slate-800 hover:text-blue-700" href="/blog/resealing-imported-sliders-wellington/">Why aluminium sliders leak and how we reseal them</a>
         <a class="card-link rounded-xl bg-[var(--brand-surface)] p-5 ring-1 ring-slate-200 font-medium text-slate-800 hover:text-blue-700" href="/blog/window-stays-replacement-guide/">Do your window stays need replacing?</a>
       </div>
@@ -264,7 +260,7 @@ const faqSchema = {
         <div>
           <p class="text-sm font-semibold text-blue-700">Service areas</p>
           <h2 class="mt-2 text-3xl font-bold">Every suburb, one team</h2>
-          <p class="mt-3 text-slate-700">Central Wellington • Lower Hutt • Upper Hutt • Porirua • Petone • Kāpiti</p>
+          <p class="mt-3 text-slate-700">Central Wellington • Lower Hutt • Upper Hutt • Porirua • Petone • Tītahi Bay • Plimmerton • Kāpiti • Paraparaumu</p>
         </div>
         <a href="/areas/" class="mt-4 inline-flex items-center text-sm font-semibold text-blue-700 md:mt-0">See full coverage &rarr;</a>
       </div>

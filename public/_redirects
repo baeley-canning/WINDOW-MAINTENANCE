@@ -1,2 +1,5 @@
 https://www.windowmaintenance.co.nz/*  https://windowmaintenance.co.nz/:splat  301!
 /index.html  /  301
+/review  /reviews/  301
+/review/  /reviews/  301
+/reviews  /reviews/  301

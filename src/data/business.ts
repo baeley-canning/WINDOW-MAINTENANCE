@@ -26,7 +26,7 @@ export const BUSINESS = {
   "@id": BUSINESS_ID,
   name: "Window Maintenance",
   description:
-    "Window Maintenance repairs single- and double-glazed aluminium windows and sliding doors across Wellington, Lower Hutt, Upper Hutt, Porirua, Petone and the Kāpiti Coast.",
+    "Window Maintenance repairs single- and double-glazed aluminium windows and sliding doors across Wellington, Lower Hutt, Upper Hutt, Porirua, Petone, Tītahi Bay, Plimmerton and the Kāpiti Coast as far north as Paraparaumu.",
   url: `${SITE_URL}/`,
   telephone: "+6421638205",
   email: "baeley@windowmaintenance.co.nz",
@@ -58,7 +58,10 @@ export const BUSINESS = {
     areaPlace("upper-hutt", "Upper Hutt", "Upper Hutt"),
     areaPlace("porirua", "Porirua", "Porirua"),
     areaPlace("petone", "Petone", "Petone"),
+    areaPlace("titahi-bay", "Tītahi Bay", "Tītahi Bay"),
+    areaPlace("plimmerton", "Plimmerton", "Plimmerton"),
     areaPlace("kapiti", "Kāpiti Coast", "Kāpiti Coast"),
+    areaPlace("paraparaumu", "Paraparaumu", "Paraparaumu"),
   ],
   knowsAbout: [
     "Aluminium window repairs",

@@ -2,6 +2,7 @@
 import Layout from "../../layouts/WMBase.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import { getCollection } from "astro:content";
+import { AREA_LINKS } from "../../data/areas";
 
 const posts = (await getCollection("blog"))
   .filter((post) => post.data.listed !== false)
@@ -9,17 +10,10 @@ const posts = (await getCollection("blog"))
   .slice(0, 4);
 
 const title = "Service Areas | Wellington window & sliding door repairs";
-const description = "Window Maintenance covers Central Wellington, Lower Hutt, Upper Hutt, Porirua, Petone and the Kāpiti Coast for aluminium window and sliding door repairs.";
+const description = "Window Maintenance covers Central Wellington, Lower Hutt, Upper Hutt, Porirua, Petone, Tītahi Bay, Plimmerton and the Kāpiti Coast to Paraparaumu.";
 const canonical = "https://windowmaintenance.co.nz/areas/";
 
-const areas = [
-  { href: "/areas/central-wellington/", title: "Central Wellington", copy: "City apartments, rental repairs and hillside joinery from Thorndon to Newtown." },
-  { href: "/areas/porirua/", title: "Porirua", copy: "Coastal salt-air hardware, ranchsliders and sill leaks from Titahi Bay to Whitby." },
-  { href: "/areas/lower-hutt/", title: "Lower Hutt", copy: "Rollers, window handles and leak repairs across the valley, Wainuiomata and Eastbourne." },
-  { href: "/areas/upper-hutt/", title: "Upper Hutt", copy: "Window stays, locks and draught fixes for family homes in Trentham, Silverstream and beyond." },
-  { href: "/areas/petone/", title: "Petone", copy: "Harbour wind, salt-seized locks and rattling aluminium windows along the foreshore." },
-  { href: "/areas/kapiti/", title: "Kāpiti Coast", copy: "Ranchsliders, window repairs, lockouts and reseals from Paekākāriki to Paraparaumu." },
-];
+const areas = AREA_LINKS;
 
 const services = [
   { href: "/services/sliding-door-repairs/", title: "Sliding and ranchslider repairs" },
@@ -41,7 +35,7 @@ const formatDate = (value: Date) =>
   <Breadcrumbs />
   <section class="mx-auto max-w-6xl px-6 py-12">
     <h1 class="text-3xl font-extrabold">Window repairs across the Wellington region</h1>
-    <p class="mt-4 max-w-3xl text-slate-700">Window Maintenance is based in Wellington and books aluminium window and sliding door repairs across the region every week. Coverage includes central Wellington, Lower Hutt, Upper Hutt, Porirua, Petone and the Kāpiti Coast as far north as Paraparaumu. Hours are 09:00–17:00, seven days.</p>
+    <p class="mt-4 max-w-3xl text-slate-700">Window Maintenance is a Wellington service-area business and books aluminium window and sliding door repairs across the region every week. Coverage includes central Wellington, Lower Hutt, Upper Hutt, Porirua, Petone, Tītahi Bay, Plimmerton and the Kāpiti Coast as far north as Paraparaumu. Hours are 09:00–17:00, seven days.</p>
     <p class="mt-3 max-w-3xl text-slate-700">The houses change — hillside apartments, valley family homes, harbour cottages and coastal subdivisions — but the joinery problems are familiar: ranchsliders that drag, windows that will not latch, salt-seized hardware, and leaks when the weather comes in. Choose your area for the suburbs we cover and the faults we see there most often. If you are just outside these pages, call <a class="text-blue-700 underline" href="tel:+6421638205" data-cta="call">021 638 205</a> or <a class="text-blue-700 underline" href="https://wa.me/6421638205" target="_blank" rel="noopener noreferrer">WhatsApp</a> anyway.</p>
 
     <div class="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3">

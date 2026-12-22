@@ -69,7 +69,7 @@ For lockouts or failed hardware, we can also help with:
 - <a href="/services/sliding-door-repairs/">Sliding door repairs, including locks that won’t line up</a>
 
 ## Areas we service
-Wellington, Porirua, Lower Hutt, Upper Hutt, Petone, and Kāpiti.
+Wellington, Porirua, Lower Hutt, Upper Hutt, Petone, Tītahi Bay, Plimmerton, and Kāpiti as far as Paraparaumu.
 
 If you want help choosing between Elock, Yale YDM, and Doric DE10 for your door setup, <a href="/contact/">request a quote here</a>.
 
